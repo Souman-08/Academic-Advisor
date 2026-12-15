@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>AI Academic Advisor — Academic Management & Analysis Website</title>
+  <link rel="icon" href="https://img.icons8.com/fluency/96/graduation-cap.png">
+  
+  <!-- Fonts: Plus Jakarta Sans & Caveat (Handwritten Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & FontAwesome 6 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F8F5',
+              100: '#E8F2EB',
+              200: '#D5E6DA',
+              300: '#AECDB7',
+              400: '#6EAA7D',
+              500: '#3D8550',
+              600: '#23653C',
+              700: '#1B4E30',
+              800: '#16422D', /* Mockup Forest Green */
+              900: '#0F3122',
+              darkchat: '#0B1E14'
+            },
+            mintbg: '#F4F7F5',
+            darktext: '#15261E',
+            mutedtext: '#6B7F74',
+            bordercol: '#E5EFE8'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            script: ['"Caveat"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary-green: #16422D;
+      --mint-bg: #F4F7F5;
+      --card-bg: #FFFFFF;
+      --text-dark: #15261E;
+      --text-muted: #6B7F74;
+      --border-subtle: #E5EFE8;
+    }
+
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #EDF3EF; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #15261E;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .screen-card {
+      background: #FFFFFF;
+      border: 1px solid #E6EFE9;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(22, 66, 45, 0.04);
+      transition: all 0.2s ease;
+    }
+    .screen-card:hover {
+      box-shadow: 0 8px 24px rgba(22, 66, 45, 0.08);
+    }
+
+    .btn-forest {
+      background-color: #16422D !important;
+      color: #FFFFFF !important;
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+      transition: all 0.15s ease !important;
+      box-shadow: 0 4px 14px rgba(22, 66, 45, 0.2) !important;
+      cursor: pointer;
+    }
+    .btn-forest:hover {
+      background-color: #1B4E30 !important;
+      transform: translateY(-1px);
+    }
+    .btn-forest:active { transform: scale(0.98); }
+
+    .filter-pill {
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6B7F74;
+      background: #FFFFFF;
+      border: 1px solid #E5EFE8;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background-color: #16422D !important;
+      color: #FFFFFF !important;
+      border-color: #16422D !important;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      shrink: 0;
+    }
+
+    .phone-device {
+      width: 100%;
+      max-width: 420px;
+      min-height: 840px;
+      background-color: #F4F7F5;
+      border-radius: 44px;
+      box-shadow: 0 25px 65px -12px rgba(22, 66, 45, 0.35), 0 0 0 10px #FFFFFF, 0 0 0 12px #D3E2D8;
+      overflow: hidden;
+      position: relative;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-active { color: #16422D !important; font-weight: 800 !important; }
+    .tab-active i { color: #16422D !important; transform: scale(1.15); }
+
+    .web-nav-item {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B7F74;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .web-nav-item:hover { color: #16422D; background-color: #E8F2EB; }
+    .web-nav-item.active { background-color: #16422D; color: #FFFFFF; }
+
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast Container */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      pointer-events: auto;
+      min-width: 260px;
+      max-width: 380px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.2s ease-out;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Toast Notification Mount -->
+  <div id="toast-container"></div>
+
+  <!-- ========================================== -->
+  <!-- TOP GLOBAL WEBSITE NAVBAR & VIEW SWITCHER  -->
+  <!-- ========================================== -->
+  <header class="w-full bg-white/95 backdrop-blur-md border-b border-bordercol sticky top-0 z-50 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      
+      <!-- Brand & 3D Graduation Cap Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchViewMode('website'); scrollToSection('dashboard-section')">
+        <div class="w-10 h-10 rounded-2xl bg-brand-800 text-white flex items-center justify-center text-lg shadow">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-extrabold text-darktext tracking-tight font-heading">AI Academic Advisor</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 text-brand-800 border border-brand-200">v2.5</span>
+          </div>
+          <p class="text-[11px] text-mutedtext leading-none mt-0.5">Learn &bull; Plan &bull; Grow</p>
+        </div>
+      </div>
+
+      <!-- Desktop Website Navigation Links -->
+      <nav id="desktop-nav-links" class="hidden lg:flex items-center gap-1">
+        <button onclick="scrollToSection('hero-section')" class="web-nav-item active" id="nav-home">Home</button>
+        <button onclick="scrollToSection('dashboard-section')" class="web-nav-item" id="nav-dash">Dashboard</button>
+        <button onclick="scrollToSection('subjects-section')" class="web-nav-item" id="nav-subj">Subjects</button>
+        <button onclick="scrollToSection('planner-section')" class="web-nav-item" id="nav-plan">Study Planner</button>
+        <button onclick="scrollToSection('perf-section')" class="web-nav-item" id="nav-perf">Performance</button>
+        <button onclick="scrollToSection('materials-section')" class="web-nav-item" id="nav-mat">Materials</button>
+        <button onclick="scrollToSection('quizzes-section')" class="web-nav-item" id="nav-quiz">Quizzes</button>
+        <button onclick="scrollToSection('career-section')" class="web-nav-item" id="nav-car">Career Tools</button>
+      </nav>
+
+      <!-- View Switcher & Actions -->
+      <div class="flex items-center gap-2">
+        
+        <!-- View Switcher Tabs -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-full border border-bordercol">
+          <button onclick="switchViewMode('website')" id="btn-view-website" class="px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-brand-800 text-white shadow-xs">
+            <i class="fa-solid fa-globe"></i> <span class="hidden sm:inline">Website</span>
+          </button>
+          <button onclick="switchViewMode('phone')" id="btn-view-phone" class="px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-darktext">
+            <i class="fa-solid fa-mobile-screen"></i> <span class="hidden sm:inline">Phone View</span>
+          </button>
+          <button onclick="switchViewMode('gallery')" id="btn-view-gallery" class="px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-darktext">
+            <i class="fa-solid fa-table-cells"></i> <span class="hidden sm:inline">15 Screens</span>
+          </button>
+        </div>
+
+        <!-- Notification Bell -->
+        <button onclick="switchViewMode('phone'); navigatePhoneScreen('notifications')" class="w-9 h-9 rounded-full bg-white border border-bordercol flex items-center justify-center text-darktext shadow-xs hover:bg-slate-50 transition relative">
+          <i class="fa-regular fa-bell text-xs"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
+        </button>
+
+        <!-- Profile Avatar (Soumojeet Paul) -->
+        <div onclick="switchViewMode('phone'); navigatePhoneScreen('profile')" class="flex items-center gap-2 cursor-pointer pl-1">
+          <div class="w-9 h-9 rounded-full bg-brand-200 border-2 border-brand-800 text-brand-800 flex items-center justify-center font-extrabold text-xs shadow-xs" id="nav-avatar-initials">
+            SP
+          </div>
+          <div class="hidden xl:block text-left">
+            <p class="text-xs font-bold text-darktext leading-none" id="nav-user-name">Soumojeet</p>
+            <p class="text-[10px] text-mutedtext leading-none mt-0.5" id="nav-user-degree">B.Tech CSE</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 1: FULL WEBSITE VIEW (Default & Responsive)         -->
+  <!-- ======================================================== -->
+  <main id="container-website" class="w-full flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 fade-in">
+    
+    <!-- 1. HERO / WELCOME SECTION (Matching Screen 1 & Screen 15) -->
+    <section id="hero-section" class="screen-card p-6 sm:p-8 bg-gradient-to-br from-white via-[#F7FAF8] to-[#EAF2ED] relative overflow-hidden border border-brand-200/60">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-extrabold border border-brand-200">
+            <span>🌿</span> <span>Small steps every day lead to big dreams!</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-darktext tracking-tight font-heading leading-tight">
+            AI Academic Advisor
+          </h2>
+          <p class="text-base text-mutedtext max-w-lg leading-relaxed">
+            Your Personal AI Guide for a Smarter Academic Journey. Track marks, eliminate weak subjects, schedule study hours, and prepare for your future career.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="scrollToSection('dashboard-section')" class="px-6 py-3 btn-forest text-xs flex items-center gap-2">
+              <span>Explore Dashboard</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+            <button onclick="openAddSubjectModal()" class="px-5 py-3 rounded-full bg-white border border-bordercol hover:bg-slate-50 text-darktext font-bold text-xs shadow-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-plus text-brand-800"></i> <span>Add Subject</span>
+            </button>
+            <button onclick="openChatDrawer()" class="px-5 py-3 rounded-full bg-brand-900 text-white font-bold text-xs shadow-xs hover:bg-black transition flex items-center gap-2">
+              <i class="fa-solid fa-robot text-emerald-400"></i> <span>Open AI Chat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Illustration & Handwritten Script -->
+        <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+          <div class="absolute -top-3 right-6 font-script text-brand-700 text-2xl rotate-[8deg] font-bold select-none drop-shadow">
+            Better Plans<br>&nbsp;&nbsp;Bigger Dreams ✨
+          </div>
+          <!-- Desk Vector Graphic -->
+          <svg viewBox="0 0 320 220" class="w-full max-w-xs drop-shadow-xl">
+            <ellipse cx="160" cy="170" rx="130" ry="30" fill="#E2EDE5" />
+            <path d="M50,165 L60,195 L75,195 L85,165 Z" fill="#E8F2EB" stroke="#16422D" stroke-width="1.5" />
+            <path d="M68,165 Q60,130 45,120 Q68,135 68,165" fill="#2D7A54" />
+            <path d="M68,165 Q75,125 90,118 Q75,140 68,165" fill="#3D9969" />
+            <rect x="100" y="172" width="75" height="14" rx="3" fill="#16422D" />
+            <rect x="102" y="160" width="70" height="13" rx="3" fill="#3D8550" />
+            <rect x="105" y="148" width="65" height="13" rx="3" fill="#EAB308" />
+            <polygon points="175,178 245,178 250,183 170,183" fill="#94A3B8" />
+            <polygon points="182,176 238,176 242,125 186,125" fill="#1E293B" />
+            <rect x="190" y="130" width="48" height="40" rx="2" fill="#38BDF8" opacity="0.8" />
+            <line x1="195" y1="140" x2="225" y2="140" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <line x1="195" y1="148" x2="215" y2="148" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <rect x="260" y="162" width="18" height="20" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <path d="M278,166 Q286,172 278,178" stroke="#CBD5E1" stroke-width="2" fill="none" />
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. MAIN DASHBOARD GRID (Matching Screen 2, Screen 3, Screen 4) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="dashboard-section">
+      
+      <!-- LEFT/MAIN COLUMN (8 COLS) -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- User Greeting & Academic Progress Banner (Screen 2) -->
+        <div class="bg-gradient-to-br from-[#16422D] to-[#0F3122] text-white rounded-3xl p-6 sm:p-7 shadow-lg border border-brand-700/50 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-brand-200 border-2 border-white flex items-center justify-center text-brand-800 font-extrabold text-base shadow" id="dash-avatar-initials">
+                SP
+              </div>
+              <div>
+                <p class="text-xs text-emerald-200 font-medium" id="dash-greeting-time">Good Morning,</p>
+                <h3 class="text-xl font-extrabold text-white flex items-center gap-1.5">
+                  <span id="dash-greeting-name">Soumojeet</span> <span class="text-base">🎓</span>
+                </h3>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs text-emerald-200 font-medium block">Academic Progress</span>
+              <span class="text-2xl font-black text-emerald-300" id="dash-progress-pct">62%</span>
+            </div>
+          </div>
+
+          <!-- Emerald Progress Bar -->
+          <div class="w-full bg-white/20 rounded-full h-2.5 overflow-hidden">
+            <div class="bg-[#4ADE80] h-2.5 rounded-full transition-all duration-500" style="width: 62%" id="dash-progress-fill"></div>
+          </div>
+
+          <!-- 3 Stats Columns -->
+          <div class="grid grid-cols-3 pt-3 text-center border-t border-white/10 gap-2">
+            <div>
+              <p class="text-[11px] text-emerald-200/80 font-medium">CGPA</p>
+              <h4 class="text-xl font-extrabold text-white font-heading" id="dash-cgpa-val">8.5</h4>
+            </div>
+            <div class="border-x border-white/10">
+              <p class="text-[11px] text-emerald-200/80 font-medium">Tasks</p>
+              <h4 class="text-xl font-extrabold text-white font-heading" id="dash-tasks-val">5</h4>
+            </div>
+            <div>
+              <p class="text-[11px] text-emerald-200/80 font-medium">Deadlines</p>
+              <h4 class="text-xl font-extrabold text-white font-heading" id="dash-deadlines-val">3</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Quick Action Cards (Screen 2: My Subjects, Study Planner, AI Assistant, Career Tools) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div onclick="scrollToSection('subjects-section')" class="screen-card p-4 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 transition">
+            <div class="icon-box bg-[#EFF6FF] text-[#3B82F6] mb-3"><i class="fa-solid fa-book-open"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">My Subjects</h4><p class="text-[10px] text-mutedtext mt-0.5">View & manage</p></div>
+          </div>
+          <div onclick="scrollToSection('planner-section')" class="screen-card p-4 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 transition">
+            <div class="icon-box bg-[#F0FDFA] text-[#0D9488] mb-3"><i class="fa-regular fa-calendar-check"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">Study Planner</h4><p class="text-[10px] text-mutedtext mt-0.5">Plan schedule</p></div>
+          </div>
+          <div onclick="openChatDrawer()" class="screen-card p-4 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 transition">
+            <div class="icon-box bg-[#ECFDF5] text-[#10B981] mb-3"><i class="fa-solid fa-robot"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">AI Assistant</h4><p class="text-[10px] text-mutedtext mt-0.5">Ask anything</p></div>
+          </div>
+          <div onclick="scrollToSection('career-section')" class="screen-card p-4 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 transition">
+            <div class="icon-box bg-[#F0FDF4] text-[#16422D] mb-3"><i class="fa-solid fa-compass"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">Career Tools</h4><p class="text-[10px] text-mutedtext mt-0.5">Build future</p></div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule Card (Screen 2 Mockup Feature) -->
+        <div class="screen-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#F7FAF8] to-white border border-brand-200/60 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-100 text-brand-800">Today's Schedule</span>
+                <span class="text-[11px] text-mutedtext" id="dash-schedule-date">Today</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-darktext mt-0.5" id="dash-schedule-title">DSA &bull; Data Structures &amp; Algorithms</h4>
+              <p class="text-xs text-mutedtext" id="dash-schedule-subtitle">10:00 AM - 11:30 AM &bull; High Priority Revision</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="scrollToSection('planner-section')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-bordercol hover:border-brand-700 bg-white text-darktext transition flex items-center gap-1.5 shadow-xs">
+              <span>View All</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+            <button onclick="openAddTaskModal()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-800 hover:bg-brand-700 text-white transition flex items-center gap-1.5 shadow-xs">
+              <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Task</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PERFORMANCE ANALYSIS & WEAK SUBJECT DETECTION (Week 4 & End of Month 1 Core) -->
+        <div id="perf-section" class="screen-card p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-bordercol pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-chart-column"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-darktext font-heading">Performance Analysis</h3>
+                <p class="text-[11px] text-mutedtext">Subject-wise marks & GPA breakdown</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800" id="web-perf-avg">Average: 85.8%</span>
+              <button onclick="openAddSubjectModal()" class="px-3 py-1 rounded-full bg-brand-800 text-white text-xs font-bold hover:bg-brand-700 transition">
+                + Add Marks
+              </button>
+            </div>
+          </div>
+
+          <!-- Strongest & Weakest KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#EFF6FF] border border-blue-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-blue-600 font-bold block">🌟 Strongest Subject</span>
+                <h4 class="text-sm font-extrabold text-blue-900 mt-0.5" id="web-strongest-subj">DBMS (90.0%)</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-blue-200/80 text-blue-800 text-[10px] font-bold" id="web-strongest-badge">SGPA 9.0</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FEF2F2] border border-red-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-red-600 font-bold block">⚠️ Weakest Subject</span>
+                <h4 class="text-sm font-extrabold text-red-900 mt-0.5" id="web-weakest-subj">Networks (82.0%)</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-red-200/80 text-red-800 text-[10px] font-bold" id="web-weakest-badge">SGPA 8.2</span>
+            </div>
+          </div>
+
+          <!-- Chart.js Performance Bar Chart -->
+          <div class="h-44 w-full pt-1">
+            <canvas id="webPerformanceChart"></canvas>
+          </div>
+
+          <!-- Weak Subject Detection Banner -->
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0 mt-0.5">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-xs font-extrabold text-amber-900">Weak Subject Detection & Recommendations</h4>
+              <p class="text-xs text-amber-800 leading-relaxed" id="web-weak-subj-desc">
+                Computer Networks marks are currently below your target 85%. Allocate +45 minutes daily revision, focus on routing algorithms, and practice packet switching diagrams.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MY SUBJECTS SECTION (Screen 3) -->
+        <div id="subjects-section" class="screen-card p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-darktext font-heading">My Subjects</h3>
+              <p class="text-xs text-mutedtext">Course list, credits, and current academic standing</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <button class="filter-pill active" onclick="setWebSubjectFilter(this, 'current')">Current</button>
+              <button class="filter-pill" onclick="setWebSubjectFilter(this, 'completed')">Completed</button>
+              <button class="filter-pill" onclick="setWebSubjectFilter(this, 'all')">All</button>
+              <button onclick="openAddSubjectModal()" class="px-3.5 py-1.5 btn-forest text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Subject</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Subjects Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="web-subjects-container">
+            <!-- Dynamically populated by loadSubjectsData() -->
+          </div>
+        </div>
+
+        <!-- STUDY PLANNER SECTION (Screen 4) -->
+        <div id="planner-section" class="screen-card p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-darktext font-heading">Study Planner</h3>
+              <p class="text-xs text-mutedtext">Smart daily revision & class schedule</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <button class="filter-pill active">Today</button>
+              <button class="filter-pill">Week</button>
+              <button class="filter-pill">Month</button>
+              <button onclick="openAddTaskModal()" class="px-3.5 py-1.5 btn-forest text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Task</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Date Strip Bar: October 2026 > -->
+          <div class="p-3 bg-brand-50/60 rounded-2xl border border-brand-200/60 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-darktext">
+              <span>October 2026</span>
+              <span class="text-mutedtext font-medium text-[11px]">Today &bull; Wednesday</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-xs">
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Mon</span><span class="font-bold text-darktext">6</span></div>
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Tue</span><span class="font-bold text-darktext">7</span></div>
+              <div class="p-2 bg-brand-800 text-white rounded-2xl shadow-sm"><span class="text-[10px] text-emerald-200 block">Wed</span><span class="font-extrabold">8</span></div>
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Thu</span><span class="font-bold text-darktext">9</span></div>
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Fri</span><span class="font-bold text-darktext">10</span></div>
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Sat</span><span class="font-bold text-darktext">11</span></div>
+              <div class="p-2"><span class="text-[10px] text-mutedtext block">Sun</span><span class="font-bold text-darktext">12</span></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Tasks Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1" id="web-tasks-container">
+            <!-- Dynamically populated by loadTasksData() -->
+          </div>
+        </div>
+
+        <!-- CAREER & CAMPUS TOOLS (Screen 6) -->
+        <div id="career-section" class="screen-card p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-darktext font-heading">Career & Campus Tools</h3>
+              <p class="text-xs text-mutedtext">Safety, attendance check, and industry career paths</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div onclick="showToast('Career Roadmap: Target AI/ML Engineer with 85% readiness.', 'info')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-[#F0FDF4] text-[#16A34A]"><i class="fa-solid fa-route"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Career Roadmap</h4><p class="text-[10px] text-mutedtext">Explore future paths</p></div>
+            </div>
+
+            <div onclick="showToast('Attendance: 84% (Requirement: 75%). Safe to take 2 leaves.', 'success')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-[#ECFDF5] text-[#10B981]"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Attendance Calculator</h4><p class="text-[10px] text-mutedtext">84% classes attended</p></div>
+            </div>
+
+            <div onclick="showToast('Target CGPA: 9.0 | Required SGPA next term: 9.2', 'info')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-[#F0FDF4] text-[#16422D]"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">CGPA Planner</h4><p class="text-[10px] text-mutedtext">Plan target CGPA</p></div>
+            </div>
+
+            <div onclick="showToast('Exam Conflict: Zero conflicts detected between lab and theory dates!', 'success')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-[#FFFBEB] text-[#F59E0B]"><i class="fa-solid fa-calendar-xmark"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Conflict Detector</h4><p class="text-[10px] text-mutedtext">Zero conflicts detected</p></div>
+            </div>
+
+            <div onclick="showToast('Gamification: 450 XP earned! Rank: Silver Scholar.', 'info')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-[#EFF6FF] text-[#3B82F6]"><i class="fa-solid fa-award"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Gamification</h4><p class="text-[10px] text-mutedtext">450 XP &bull; Badges</p></div>
+            </div>
+
+            <div onclick="switchViewMode('phone'); navigatePhoneScreen('campus')" class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center gap-3 cursor-pointer hover:border-brand-400 transition">
+              <div class="icon-box bg-brand-100 text-brand-800"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Mobile View</h4><p class="text-[10px] text-mutedtext">Open campus screen</p></div>
+            </div>
+          </div>
+
+          <!-- Mountain Vector Banner -->
+          <div class="rounded-3xl overflow-hidden relative bg-gradient-to-t from-brand-900 to-brand-700 text-white p-5 shadow-sm mt-3">
+            <div class="relative z-10 space-y-1">
+              <h4 class="text-sm font-extrabold tracking-wide">Better Planning</h4>
+              <p class="text-xs text-emerald-200">Brighter Future</p>
+            </div>
+            <svg viewBox="0 0 400 90" class="w-full mt-2 drop-shadow">
+              <polygon points="20,90 90,30 160,90" fill="#205B3F" />
+              <polygon points="120,90 200,20 280,90" fill="#2D7A54" />
+              <polygon points="240,90 320,38 380,90" fill="#1B4E30" />
+              <line x1="200" y1="20" x2="200" y2="10" stroke="#EAB308" stroke-width="2" />
+              <polygon points="200,10 216,15 200,20" fill="#EAB308" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT / SIDEBAR COLUMN (4 COLS) -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- 1. DAILY INSPIRATION QUOTE CARD (Screen 13) -->
+        <div class="screen-card p-6 text-center space-y-3 bg-gradient-to-b from-[#F7FAF8] to-white border border-brand-200/50">
+          <div class="w-full flex justify-center py-2">
+            <svg viewBox="0 0 240 160" class="w-44 max-w-[200px] drop-shadow-sm">
+              <ellipse cx="120" cy="135" rx="80" ry="20" fill="#E2EDE5" />
+              <rect x="150" y="90" width="24" height="35" rx="6" fill="#16422D" />
+              <circle cx="105" cy="65" r="14" fill="#FBBF24" />
+              <path d="M92,80 Q105,74 118,80 L114,120 L94,120 Z" fill="#16422D" />
+              <rect x="85" y="100" width="36" height="22" rx="3" fill="#3B82F6" transform="rotate(-15 103 111)" />
+              <path d="M114,110 Q130,122 138,138" stroke="#1F2937" stroke-width="6" stroke-linecap="round" fill="none" />
+              <path d="M92,115 Q80,127 68,138" stroke="#1F2937" stroke-width="6" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+
+          <div class="space-y-1.5 px-2">
+            <h4 class="text-sm font-extrabold text-darktext leading-snug">
+              “Discipline today builds the freedom you want tomorrow.”
+            </h4>
+            <p class="text-xs text-mutedtext">Keep going, you're doing great!</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5 pt-2">
+            <span class="w-6 h-1.5 rounded-full bg-brand-800"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+          </div>
+        </div>
+
+        <!-- 2. AI ASSISTANT COMPANION & PROMPTS (Screen 5) -->
+        <div class="screen-card p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center text-sm shadow-xs">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-darktext">AI Assistant</h4>
+                <p class="text-[10px] text-mutedtext">Personal Study Companion</p>
+              </div>
+            </div>
+            <button onclick="openChatDrawer()" class="px-3 py-1 rounded-full bg-brand-800 text-white text-[11px] font-bold hover:bg-brand-700 transition">
+              Open Chat &rarr;
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="sendWebsiteQuickPrompt('Explain the difference between process and thread?')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F7F5] border border-bordercol text-xs font-semibold text-darktext hover:border-brand-700 transition flex items-center justify-between">
+              <span>Explain a concept</span> <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+            </button>
+            <button onclick="sendWebsiteQuickPrompt('Give me a tailored 3-hour study plan for today')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F7F5] border border-bordercol text-xs font-semibold text-darktext hover:border-brand-700 transition flex items-center justify-between">
+              <span>Give me a study plan</span> <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+            </button>
+            <button onclick="openQuizModal('DSA')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F7F5] border border-bordercol text-xs font-semibold text-darktext hover:border-brand-700 transition flex items-center justify-between">
+              <span>Create a quiz</span> <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+            </button>
+            <button onclick="openMaterialModal('Operating Systems', 'CPU Scheduling')" class="w-full text-left px-3.5 py-2 rounded-xl bg-[#F4F7F5] border border-bordercol text-xs font-semibold text-darktext hover:border-brand-700 transition flex items-center justify-between">
+              <span>Summarize notes</span> <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+            </button>
+          </div>
+
+          <div class="p-3 bg-brand-50 rounded-2xl border border-brand-200 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-800">I'm here to help you learn better! 💚</span>
+            <span class="text-xl">🤖</span>
+          </div>
+        </div>
+
+        <!-- 3. STUDY MATERIALS DOWNLOADS (Screen 8) -->
+        <div id="materials-section" class="screen-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-darktext">Study Materials</h4>
+            <div class="flex gap-1 text-[10px]">
+              <span class="px-2 py-0.5 rounded-full bg-brand-800 text-white font-bold">Notes</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-mutedtext font-bold">PDFs</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-xl border border-bordercol flex items-center justify-between hover:bg-slate-50 transition cursor-pointer" onclick="openMaterialModal('Data Structures', 'Trees & Graphs')">
+              <div class="flex items-center gap-2.5">
+                <div class="icon-box bg-[#EFF6FF] text-[#3B82F6] !w-8 !h-8 !rounded-lg text-xs"><i class="fa-solid fa-file-lines"></i></div>
+                <div><h5 class="text-xs font-bold text-darktext">DSA Notes</h5><p class="text-[10px] text-mutedtext">2.4 MB &bull; PDF</p></div>
+              </div>
+              <button class="text-mutedtext hover:text-brand-800 p-1.5"><i class="fa-solid fa-eye"></i></button>
+            </div>
+
+            <div class="p-2.5 rounded-xl border border-bordercol flex items-center justify-between hover:bg-slate-50 transition cursor-pointer" onclick="openMaterialModal('Database Management Systems', 'Normalization & SQL')">
+              <div class="flex items-center gap-2.5">
+                <div class="icon-box bg-[#F5F3FF] text-[#8B5CF6] !w-8 !h-8 !rounded-lg text-xs"><i class="fa-solid fa-file-lines"></i></div>
+                <div><h5 class="text-xs font-bold text-darktext">DBMS Notes</h5><p class="text-[10px] text-mutedtext">1.8 MB &bull; PDF</p></div>
+              </div>
+              <button class="text-mutedtext hover:text-brand-800 p-1.5"><i class="fa-solid fa-eye"></i></button>
+            </div>
+
+            <div class="p-2.5 rounded-xl border border-bordercol flex items-center justify-between hover:bg-slate-50 transition cursor-pointer" onclick="openMaterialModal('Operating Systems', 'Processes & Threads')">
+              <div class="flex items-center gap-2.5">
+                <div class="icon-box bg-[#FEF2F2] text-[#EF4444] !w-8 !h-8 !rounded-lg text-xs"><i class="fa-solid fa-file-lines"></i></div>
+                <div><h5 class="text-xs font-bold text-darktext">OS Notes</h5><p class="text-[10px] text-mutedtext">2.1 MB &bull; PDF</p></div>
+              </div>
+              <button class="text-mutedtext hover:text-brand-800 p-1.5"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. QUIZZES & PAST RESULTS (Screen 9) -->
+        <div id="quizzes-section" class="screen-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-darktext">Quizzes & Tests</h4>
+            <select id="quiz-subject-select" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border-none outline-none cursor-pointer">
+              <option value="DSA">DSA</option>
+              <option value="DBMS">DBMS</option>
+              <option value="Operating Systems">OS</option>
+              <option value="Computer Networks">Networks</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="icon-box bg-[#FEF3C7] text-[#D97706] !w-9 !h-9 !rounded-xl text-sm"><i class="fa-solid fa-circle-question"></i></div>
+              <div>
+                <h5 class="text-xs font-extrabold text-darktext">Quick Quiz</h5>
+                <p class="text-[10px] text-mutedtext">10 Questions &bull; 15 min</p>
+              </div>
+            </div>
+            <button onclick="openQuizModal(document.getElementById('quiz-subject-select').value)" class="w-full py-2 btn-forest text-xs">
+              Start Quiz
+            </button>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <p class="text-[10px] font-bold text-mutedtext uppercase tracking-wide">Past Results</p>
+            <div class="p-2.5 rounded-xl border border-bordercol flex items-center justify-between text-xs" id="quiz-result-row-1">
+              <span class="font-bold text-darktext">DSA Quiz 1</span>
+              <span class="text-emerald-700 font-extrabold text-[11px]">8/10</span>
+            </div>
+            <div class="p-2.5 rounded-xl border border-bordercol flex items-center justify-between text-xs" id="quiz-result-row-2">
+              <span class="font-bold text-darktext">DSA Quiz 2</span>
+              <span class="text-emerald-700 font-extrabold text-[11px]">9/10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. STUDENT PROFILE & ACHIEVEMENTS (Screen 10) -->
+        <div id="profile-section" class="screen-card p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-darktext">Student Profile</h4>
+            <button onclick="openEditProfileModal()" class="text-[11px] font-bold text-brand-800 hover:underline">Edit</button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-brand-200 border-2 border-brand-800 text-brand-800 flex items-center justify-center font-extrabold text-base shadow-xs shrink-0" id="profile-card-initials">
+              SP
+            </div>
+            <div>
+              <h5 class="text-sm font-extrabold text-darktext" id="web-prof-name">Soumojeet Paul</h5>
+              <p class="text-xs text-mutedtext" id="web-prof-desc">B.Tech CSE | 3rd Year</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-bordercol text-xs text-slate-700 leading-relaxed" id="web-prof-goals">
+            Get 8+ CGPA, build strong skills, prepare for placements, and grow my career.
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center pt-1">
+            <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100">
+              <i class="fa-solid fa-fire text-amber-500 text-sm"></i>
+              <h6 class="text-[10px] font-bold text-darktext mt-0.5">Consistency</h6>
+              <p class="text-[9px] text-mutedtext" id="prof-streak-days">5 days</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-100">
+              <i class="fa-solid fa-heart text-blue-500 text-sm"></i>
+              <h6 class="text-[10px] font-bold text-darktext mt-0.5">Quiz Master</h6>
+              <p class="text-[9px] text-mutedtext" id="prof-quizzes-count">3 quizzes</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+              <h6 class="text-[10px] font-bold text-darktext mt-0.5">Goal Setter</h6>
+              <p class="text-[9px] text-mutedtext">1 goal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. RECENT ACTIVITY (Screen 14) -->
+        <div class="screen-card p-5 space-y-3">
+          <h4 class="text-xs font-extrabold text-darktext">Recent Activity</h4>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2.5">
+              <div class="icon-box bg-[#ECFDF5] text-[#10B981] !w-7 !h-7 !rounded-lg text-[10px]"><i class="fa-regular fa-heart"></i></div>
+              <div class="flex-1">
+                <p class="font-bold text-darktext text-[11px]">Completed DSA Quiz</p>
+                <p class="text-[10px] text-mutedtext">Score: 8/10 &bull; 12 Oct</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="icon-box bg-[#EFF6FF] text-[#3B82F6] !w-7 !h-7 !rounded-lg text-[10px]"><i class="fa-solid fa-file-lines"></i></div>
+              <div class="flex-1">
+                <p class="font-bold text-darktext text-[11px]">Viewed DBMS Notes</p>
+                <p class="text-[10px] text-mutedtext">2.4 MB &bull; 10 Oct</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="icon-box bg-[#F0FDF4] text-[#16422D] !w-7 !h-7 !rounded-lg text-[10px]"><i class="fa-regular fa-calendar-plus"></i></div>
+              <div class="flex-1">
+                <p class="font-bold text-darktext text-[11px]">Added Study Plan</p>
+                <p class="text-[10px] text-mutedtext">For this week &bull; 9 Oct</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 2: PHONE DEVICE VIEW (1:1 Mobile Simulator)        -->
+  <!-- ======================================================== -->
+  <div id="container-phone" class="hidden w-full flex-1 flex flex-col items-center justify-start p-3 sm:p-6 fade-in">
+    
+    <!-- Phone Screen Switcher Chips -->
+    <div class="w-full max-w-xl mx-auto flex items-center gap-1.5 overflow-x-auto py-2 px-1 text-[11px] font-semibold text-mutedtext select-none mb-2">
+      <span class="text-[10px] text-slate-400 font-bold mr-1 shrink-0">SCREENS:</span>
+      <button onclick="navigatePhoneScreen('welcome')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-welcome">1. Welcome</button>
+      <button onclick="navigatePhoneScreen('dashboard')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-brand-800 text-white" id="chip-dashboard">2. Dashboard</button>
+      <button onclick="navigatePhoneScreen('subjects')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-subjects">3. Subjects</button>
+      <button onclick="navigatePhoneScreen('planner')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-planner">4. Planner</button>
+      <button onclick="navigatePhoneScreen('advisor')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-advisor">5. AI Assistant</button>
+      <button onclick="navigatePhoneScreen('campus')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-campus">6. Career</button>
+      <button onclick="navigatePhoneScreen('chat-dark')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-brand-900 text-white" id="chip-chat-dark">7. Dark Chat</button>
+      <button onclick="navigatePhoneScreen('materials')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-materials">8. Materials</button>
+      <button onclick="navigatePhoneScreen('quizzes')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-quizzes">9. Quizzes</button>
+      <button onclick="navigatePhoneScreen('profile')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-profile">10. Profile</button>
+      <button onclick="navigatePhoneScreen('notifications')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-notifications">11. Alerts</button>
+      <button onclick="navigatePhoneScreen('settings')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-settings">12. Settings</button>
+      <button onclick="navigatePhoneScreen('quote')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-quote">13. Quote</button>
+      <button onclick="navigatePhoneScreen('activity')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-activity">14. Activity</button>
+      <button onclick="navigatePhoneScreen('splash')" class="px-2.5 py-1 rounded-full border border-bordercol hover:bg-brand-50 shrink-0 bg-white" id="chip-splash">15. Splash</button>
+    </div>
+
+    <!-- Phone Shell -->
+    <div class="phone-device flex flex-col justify-between" id="phone-container">
+      
+      <!-- Native Mobile Status Bar (9:41, Signal, WiFi, Battery) -->
+      <div class="px-6 pt-3 pb-1 flex justify-between items-center text-[12px] font-semibold text-darktext select-none shrink-0" id="status-bar">
+        <span>9:41</span>
+        <div class="flex items-center gap-1.5 text-xs text-darktext">
+          <i class="fa-solid fa-signal text-[10px]"></i>
+          <i class="fa-solid fa-wifi text-[11px]"></i>
+          <i class="fa-solid fa-battery-full text-[13px]"></i>
+        </div>
+      </div>
+
+      <!-- SCREEN 1: WELCOME & ONBOARDING -->
+      <section id="phone-view-welcome" class="phone-screen hidden flex-1 flex flex-col justify-between p-6 fade-in">
+        <div class="text-center pt-8">
+          <div class="w-24 h-24 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-xl">
+              <polygon points="50,15 90,35 50,55 10,35" fill="#16422D" />
+              <polygon points="50,15 90,35 50,38 10,35" fill="#205B3F" />
+              <circle cx="50" cy="35" r="4" fill="#EAB308" />
+              <path d="M50,35 Q65,40 76,55 L78,72" stroke="#EAB308" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="text-2xl font-extrabold text-darktext tracking-tight font-heading">AI Academic<br>Advisor</h2>
+          <p class="text-xs text-mutedtext mt-2 max-w-[260px] mx-auto leading-relaxed">
+            Your Personal AI Guide<br>for a Smarter Academic Journey
+          </p>
+        </div>
+        <div class="my-auto py-4 flex flex-col items-center justify-center">
+          <div class="font-script text-brand-700 text-lg rotate-[8deg] font-bold mb-2">
+            Better Plans Bigger Dreams ✨
+          </div>
+          <svg viewBox="0 0 320 220" class="w-full max-w-[260px] drop-shadow-md">
+            <ellipse cx="160" cy="170" rx="130" ry="30" fill="#E2EDE5" />
+            <rect x="100" y="172" width="75" height="14" rx="3" fill="#16422D" />
+            <rect x="102" y="160" width="70" height="13" rx="3" fill="#3D8550" />
+            <polygon points="175,178 245,178 250,183 170,183" fill="#94A3B8" />
+            <polygon points="182,176 238,176 242,125 186,125" fill="#1E293B" />
+          </svg>
+        </div>
+        <div class="space-y-3 pb-4">
+          <button onclick="navigatePhoneScreen('dashboard')" class="w-full py-3.5 btn-forest text-sm flex items-center justify-center gap-2">
+            <span>Get Started</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+          <p class="text-center text-xs text-mutedtext">
+            Already have an account? <button onclick="navigatePhoneScreen('dashboard')" class="font-bold text-brand-800 hover:underline">Log In</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: HOME / DASHBOARD -->
+      <section id="phone-view-dashboard" class="phone-screen flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="navigatePhoneScreen('profile')">
+            <div class="w-11 h-11 rounded-full bg-brand-200 border-2 border-brand-800 flex items-center justify-center text-brand-800 font-black text-sm shrink-0 shadow-sm" id="phone-dash-avatar-initials">SP</div>
+            <div>
+              <p class="text-[11px] text-mutedtext font-medium leading-none" id="phone-dash-greeting-time">Good Morning,</p>
+              <h3 class="text-base font-extrabold text-darktext flex items-center gap-1 leading-tight"><span id="phone-dash-greeting-name">Soumojeet</span> 🌿</h3>
+              <p class="text-[10px] text-mutedtext">Small steps every day lead to big dreams!</p>
+            </div>
+          </div>
+          <button onclick="navigatePhoneScreen('notifications')" class="w-9 h-9 rounded-full bg-white border border-bordercol flex items-center justify-center text-darktext shadow-sm relative">
+            <i class="fa-regular fa-bell text-sm"></i>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
+          </button>
+        </div>
+
+        <!-- Academic Progress Card -->
+        <div class="bg-gradient-to-br from-[#16422D] to-[#0F3122] text-white rounded-3xl p-5 shadow-lg border border-brand-700/50 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold tracking-wide text-emerald-200">Academic Progress</span>
+            <span class="text-emerald-300 font-extrabold text-sm" id="phone-dash-progress-pct">62%</span>
+          </div>
+          <div class="w-full bg-white/20 rounded-full h-2 overflow-hidden">
+            <div class="bg-[#4ADE80] h-2 rounded-full transition-all duration-500" style="width: 62%" id="phone-dash-progress-fill"></div>
+          </div>
+          <div class="grid grid-cols-3 pt-2 text-center border-t border-white/10">
+            <div><p class="text-[10px] text-emerald-200/80 font-medium">CGPA</p><h4 class="text-base font-extrabold text-white" id="phone-dash-cgpa-val">8.5</h4></div>
+            <div class="border-x border-white/10"><p class="text-[10px] text-emerald-200/80 font-medium">Tasks</p><h4 class="text-base font-extrabold text-white" id="phone-dash-tasks-val">5</h4></div>
+            <div><p class="text-[10px] text-emerald-200/80 font-medium">Deadlines</p><h4 class="text-base font-extrabold text-white" id="phone-dash-deadlines-val">3</h4></div>
+          </div>
+        </div>
+
+        <!-- 2x2 Quick Actions -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div onclick="navigatePhoneScreen('subjects')" class="screen-card p-3.5 cursor-pointer flex items-center gap-3 hover:border-brand-700 transition">
+            <div class="icon-box bg-[#EFF6FF] text-[#3B82F6]"><i class="fa-solid fa-book-open"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">My Subjects</h4><p class="text-[10px] text-mutedtext">View & manage</p></div>
+          </div>
+          <div onclick="navigatePhoneScreen('planner')" class="screen-card p-3.5 cursor-pointer flex items-center gap-3 hover:border-brand-700 transition">
+            <div class="icon-box bg-[#F0FDFA] text-[#0D9488]"><i class="fa-regular fa-calendar-check"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">Study Planner</h4><p class="text-[10px] text-mutedtext">Plan schedule</p></div>
+          </div>
+          <div onclick="navigatePhoneScreen('advisor')" class="screen-card p-3.5 cursor-pointer flex items-center gap-3 hover:border-brand-700 transition">
+            <div class="icon-box bg-[#ECFDF5] text-[#10B981]"><i class="fa-solid fa-robot"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">AI Assistant</h4><p class="text-[10px] text-mutedtext">Ask anything</p></div>
+          </div>
+          <div onclick="navigatePhoneScreen('campus')" class="screen-card p-3.5 cursor-pointer flex items-center gap-3 hover:border-brand-700 transition">
+            <div class="icon-box bg-[#F0FDF4] text-[#16422D]"><i class="fa-solid fa-compass"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">Career Tools</h4><p class="text-[10px] text-mutedtext">Build future</p></div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule -->
+        <div class="space-y-2 pt-1">
+          <div class="flex justify-between items-center">
+            <h4 class="text-xs font-extrabold text-darktext">Today's Schedule</h4>
+            <button onclick="navigatePhoneScreen('planner')" class="text-[11px] font-bold text-brand-800 hover:underline">View all</button>
+          </div>
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="navigatePhoneScreen('planner')">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 flex items-center justify-center text-sm"><i class="fa-regular fa-calendar"></i></div>
+              <div><h5 class="text-xs font-bold text-darktext" id="phone-dash-schedule-title">DSA</h5><p class="text-[11px] text-mutedtext" id="phone-dash-schedule-subtitle">10:00 AM - 11:30 AM</p></div>
+            </div>
+            <button onclick="event.stopPropagation(); navigatePhoneScreen('planner');" class="w-7 h-7 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center text-xs"><i class="fa-solid fa-play text-[10px]"></i></button>
+          </div>
+        </div>
+
+        <!-- Quote Banner -->
+        <div onclick="navigatePhoneScreen('quote')" class="cursor-pointer bg-brand-100/70 border border-brand-200 rounded-2xl p-3 flex items-center justify-between text-xs text-darktext">
+          <span class="text-sm">🌱 “Discipline today builds the freedom you want tomorrow.”</span>
+          <span class="text-[10px] font-bold text-brand-800 shrink-0">Boost ✨</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: MY SUBJECTS -->
+      <section id="phone-view-subjects" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">My Subjects</h3>
+          <button onclick="openAddSubjectModal()" class="text-brand-800 font-bold text-xs"><i class="fa-solid fa-plus mr-1"></i> Add</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="filter-pill active">Current</button>
+          <button class="filter-pill">Completed</button>
+          <button class="filter-pill">All</button>
+        </div>
+        <div class="space-y-3" id="phone-subjects-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- SCREEN 4: STUDY PLANNER -->
+      <section id="phone-view-planner" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Study Planner</h3>
+          <button onclick="openAddTaskModal()" class="text-brand-800 text-xs font-bold">+ Add</button>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-darktext">
+            <span>October 2026</span><i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-xs">
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Mon</span><span class="font-bold">6</span></div>
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Tue</span><span class="font-bold">7</span></div>
+            <div class="p-1 bg-brand-800 text-white rounded-2xl shadow-sm"><span class="text-[10px] text-emerald-200 block">Wed</span><span class="font-extrabold">8</span></div>
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Thu</span><span class="font-bold">9</span></div>
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Fri</span><span class="font-bold">10</span></div>
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Sat</span><span class="font-bold">11</span></div>
+            <div class="p-1"><span class="text-[10px] text-mutedtext block">Sun</span><span class="font-bold">12</span></div>
+          </div>
+        </div>
+        <div class="space-y-2.5" id="phone-tasks-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- SCREEN 5: AI ASSISTANT -->
+      <section id="phone-view-advisor" class="phone-screen hidden flex-1 p-5 flex flex-col justify-between fade-in pb-20 overflow-y-auto">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="text-center">
+              <h3 class="text-base font-extrabold text-darktext">AI Assistant</h3>
+              <p class="text-[10px] text-mutedtext">Your personal study companion</p>
+            </div>
+            <button onclick="navigatePhoneScreen('chat-dark')" class="text-brand-800 p-1.5 text-xs font-bold flex items-center gap-1">
+              <span>Chat</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="screen-card p-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-[#E8F2EB] text-[#16422D] flex items-center justify-center text-lg shadow-xs"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <h4 class="text-xs font-bold text-darktext" id="phone-assistant-greeting">Hello Alex! 🎓</h4>
+                <p class="text-[11px] text-mutedtext">How can I help you today?</p>
+              </div>
+            </div>
+
+            <!-- Quick Action Prompts (Screen 5 Mockup) -->
+            <div class="space-y-2 pt-1">
+              <button onclick="sendPhoneQuickPrompt('Can you explain the difference between process and thread?')" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#F4F7F5] border border-bordercol hover:border-brand-700 transition text-xs font-semibold text-darktext flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500 text-[11px]"></i> Explain a concept</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+              </button>
+              <button onclick="sendPhoneQuickPrompt('What should I study today?')" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#F4F7F5] border border-bordercol hover:border-brand-700 transition text-xs font-semibold text-darktext flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-regular fa-calendar-check text-emerald-600 text-[11px]"></i> Give me a study plan</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+              </button>
+              <button onclick="sendPhoneQuickPrompt('Create a quick 3-question quiz for my coursework')" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#F4F7F5] border border-bordercol hover:border-brand-700 transition text-xs font-semibold text-darktext flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-indigo-500 text-[11px]"></i> Create a quiz</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+              </button>
+              <button onclick="sendPhoneQuickPrompt('How should I summarize my study notes?')" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#F4F7F5] border border-bordercol hover:border-brand-700 transition text-xs font-semibold text-darktext flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-file-lines text-teal-600 text-[11px]"></i> Summarize notes</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+              </button>
+              <button onclick="sendPhoneQuickPrompt('I have an academic doubt, please help me understand')" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#F4F7F5] border border-bordercol hover:border-brand-700 transition text-xs font-semibold text-darktext flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-circle-question text-rose-500 text-[11px]"></i> Solve a doubt</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-mutedtext"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Motivational Mascot Card -->
+          <div class="p-3.5 bg-brand-50 rounded-2xl border border-brand-200 flex items-center justify-between shadow-xs">
+            <div>
+              <p class="text-xs font-bold text-brand-800">I'm here to help you learn better! 💚</p>
+              <p class="text-[10px] text-brand-700/80">Ask questions, test yourself, or get a study plan.</p>
+            </div>
+            <span class="text-2xl animate-bounce">🤖</span>
+          </div>
+        </div>
+
+        <!-- Input Bar Form -->
+        <div class="pt-3">
+          <form onsubmit="handleScreen5Submit(event)" class="relative flex items-center gap-2">
+            <input type="text" id="phone-assistant-input" placeholder="Type your message..." class="w-full pl-4 pr-12 py-3.5 bg-white border border-bordercol rounded-full text-xs text-darktext shadow-sm focus:outline-none focus:border-brand-800">
+            <button type="submit" class="w-10 h-10 rounded-full bg-brand-800 hover:bg-brand-700 text-white flex items-center justify-center text-sm shadow shrink-0 transition" title="Send to AI"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: CAREER & CAMPUS TOOLS -->
+      <section id="phone-view-campus" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Career & Campus Tools</h3>
+          <div class="w-7"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="showToast('Career: AI/ML Track active!', 'info')">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#F0FDF4] text-[#16A34A]"><i class="fa-solid fa-route"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Career Roadmap</h4><p class="text-[10px] text-mutedtext">Explore your future paths</p></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-mutedtext"></i>
+          </div>
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="showToast('Attendance: 84% (Safe)', 'success')">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#ECFDF5] text-[#10B981]"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Attendance Calculator</h4><p class="text-[10px] text-mutedtext">Track your classes</p></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-mutedtext"></i>
+          </div>
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="showToast('CGPA Goal: 9.0', 'info')">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#F0FDF4] text-[#16422D]"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">CGPA Planner</h4><p class="text-[10px] text-mutedtext">Plan your target CGPA</p></div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-mutedtext"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: AI CHAT (DARK MODE) -->
+      <section id="phone-view-chat-dark" class="phone-screen hidden flex-1 p-5 flex flex-col justify-between fade-in bg-[#0B1E14] text-white min-h-[750px]">
+        <div class="flex items-center justify-between pt-1 shrink-0">
+          <button onclick="navigatePhoneScreen('advisor')" class="text-white p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="text-center">
+            <h3 class="text-base font-extrabold text-white">AI Chat</h3>
+            <p class="text-[10px] text-emerald-400">Context-Aware AI Counselor</p>
+          </div>
+          <button onclick="toggleVoiceChat()" id="phone-chat-voice-btn" class="px-3 py-1 rounded-full bg-[#16422D] hover:bg-emerald-800 text-white text-xs font-bold border border-emerald-600/50 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-microphone text-[10px] text-emerald-300"></i> <span>Voice</span>
+          </button>
+        </div>
+        <div id="phone-chat-messages" class="flex-1 overflow-y-auto space-y-4 py-4 my-2 text-xs">
+          <div class="flex justify-end">
+            <div class="bg-[#1E4D36] text-white rounded-3xl rounded-tr-xs p-4 leading-relaxed max-w-[85%]">
+              Can you explain the difference between process and thread?
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0 border border-emerald-600/50">🤖</div>
+            <div class="ai-msg-bubble bg-[#132B1E] text-slate-100 rounded-3xl rounded-tl-xs p-4 leading-relaxed max-w-[85%] border border-[#1E4D36] space-y-2">
+              <p class="font-medium">Sure! Here's a simple explanation:</p>
+              <div>
+                <strong class="text-emerald-300 font-bold block mb-0.5">Process:</strong>
+                <p class="text-slate-300 text-[11px] leading-relaxed">&bull; Independent program in execution.<br>&bull; Has its own memory space.<br>&bull; Heavier to create and manage.</p>
+              </div>
+              <div>
+                <strong class="text-emerald-300 font-bold block mb-0.5">Thread:</strong>
+                <p class="text-slate-300 text-[11px] leading-relaxed">&bull; Lightweight part of a process.<br>&bull; Shares memory with other threads.<br>&bull; Faster to create and switch.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shrink-0 pt-2">
+          <form onsubmit="handlePhoneChatSubmit(event)" class="relative flex items-center gap-2">
+            <input type="text" id="phone-chat-input" placeholder="Type a message..." class="w-full pl-4 pr-12 py-3.5 bg-[#132B1E] border border-[#1E4D36] rounded-full text-xs text-white placeholder-slate-400 focus:outline-none">
+            <button type="submit" class="w-10 h-10 rounded-full bg-[#16422D] hover:bg-emerald-700 text-white flex items-center justify-center text-sm shadow shrink-0"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: STUDY MATERIALS -->
+      <section id="phone-view-materials" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Study Materials</h3>
+          <button class="text-darktext p-1.5"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+        </div>
+        <div class="space-y-3">
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="openMaterialModal('Data Structures', 'Trees')">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#EFF6FF] text-[#3B82F6]"><i class="fa-solid fa-file-lines"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">DSA Notes</h4><p class="text-[10px] text-mutedtext">2.4 MB &bull; PDF</p></div>
+            </div>
+            <i class="fa-solid fa-eye text-mutedtext"></i>
+          </div>
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="openMaterialModal('Database Management Systems', 'SQL')">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#F5F3FF] text-[#8B5CF6]"><i class="fa-solid fa-file-lines"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">DBMS Notes</h4><p class="text-[10px] text-mutedtext">1.8 MB &bull; PDF</p></div>
+            </div>
+            <i class="fa-solid fa-eye text-mutedtext"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: QUIZZES -->
+      <section id="phone-view-quizzes" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Quizzes</h3>
+          <div class="w-7"></div>
+        </div>
+        <div class="screen-card p-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="icon-box bg-[#FEF3C7] text-[#D97706]"><i class="fa-solid fa-circle-question"></i></div>
+            <div><h4 class="text-sm font-extrabold text-darktext">Quick Quiz</h4><p class="text-[11px] text-mutedtext">10 Questions &bull; 15 min</p></div>
+          </div>
+          <button onclick="openQuizModal('DSA')" class="w-full py-3 btn-forest text-xs">Start Quiz</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 10: PROFILE -->
+      <section id="phone-view-profile" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Profile</h3>
+          <button onclick="openEditProfileModal()" class="text-darktext p-1.5"><i class="fa-solid fa-gear"></i></button>
+        </div>
+        <div class="text-center py-2 space-y-2">
+          <div class="w-20 h-20 rounded-full bg-brand-200 border-4 border-white shadow-md mx-auto flex items-center justify-center font-extrabold text-2xl text-brand-800">SP</div>
+          <div><h4 class="text-base font-extrabold text-darktext">Soumojeet Paul</h4><p class="text-xs text-mutedtext">B.Tech CSE | 3rd Year</p></div>
+        </div>
+        <div class="screen-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-extrabold text-darktext">Academic Goals</h5>
+            <button onclick="openEditProfileModal()" class="text-[11px] font-bold text-brand-800 hover:underline">Edit</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">Get 8+ CGPA, build strong skills, prepare for placements, and grow my career.</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 11: NOTIFICATIONS -->
+      <section id="phone-view-notifications" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Notifications</h3>
+          <div class="w-7"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="screen-card p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="icon-box bg-[#ECFDF5] text-[#10B981]"><i class="fa-regular fa-bell"></i></div>
+              <div><h4 class="text-xs font-bold text-darktext">Study Reminder</h4><p class="text-[10px] text-mutedtext">DSA class in 30 mins &bull; 10:00 AM</p></div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 12: SETTINGS -->
+      <section id="phone-view-settings" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('profile')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Settings</h3>
+          <div class="w-7"></div>
+        </div>
+        <div class="screen-card divide-y divide-bordercol overflow-hidden">
+          <div onclick="openEditProfileModal()" class="p-4 flex items-center justify-between cursor-pointer"><span class="text-xs font-semibold">Account & Profile</span><i class="fa-solid fa-chevron-right text-xs text-mutedtext"></i></div>
+          <div onclick="showToast('Language: English (US)', 'info')" class="p-4 flex items-center justify-between cursor-pointer"><span class="text-xs font-semibold">Language</span><span class="text-xs text-mutedtext">English &gt;</span></div>
+          <div onclick="navigatePhoneScreen('welcome')" class="p-4 flex items-center gap-3 text-xs font-bold text-rose-600 cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 13: DAILY INSPIRATION QUOTE -->
+      <section id="phone-view-quote" class="phone-screen hidden flex-1 p-6 flex flex-col justify-between fade-in text-center pb-20">
+        <div class="flex justify-end pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-mutedtext p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="my-auto py-6 flex flex-col items-center">
+          <div class="font-script text-3xl mb-3">🌱</div>
+          <h3 class="text-base font-extrabold text-darktext leading-snug">“Discipline today builds the freedom you want tomorrow.”</h3>
+          <p class="text-xs text-mutedtext mt-2">Keep going, you're doing great!</p>
+        </div>
+        <div class="flex items-center justify-center gap-2 pb-6">
+          <span class="w-6 h-1.5 rounded-full bg-brand-800"></span><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+        </div>
+      </section>
+
+      <!-- SCREEN 14: RECENT ACTIVITY -->
+      <section id="phone-view-activity" class="phone-screen hidden flex-1 p-5 space-y-4 fade-in pb-20 overflow-y-auto">
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="navigatePhoneScreen('dashboard')" class="text-darktext p-1.5"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="text-base font-extrabold text-darktext">Recent Activity</h3>
+          <div class="w-7"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="screen-card p-3.5 flex items-center gap-3">
+            <div class="icon-box bg-[#ECFDF5] text-[#10B981]"><i class="fa-regular fa-heart"></i></div>
+            <div><h4 class="text-xs font-bold text-darktext">Completed DSA Quiz</h4><p class="text-[10px] text-mutedtext">Score: 8/10 &bull; 12 Oct</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 15: SPLASH SCREEN -->
+      <section id="phone-view-splash" class="phone-screen hidden flex-1 p-6 flex flex-col justify-between fade-in text-center pb-12">
+        <div class="pt-12 space-y-3">
+          <h2 class="text-2xl font-extrabold text-darktext">AI Academic<br>Advisor</h2>
+          <p class="text-xs text-mutedtext">Learn &bull; Plan &bull; Grow</p>
+        </div>
+        <div class="my-auto py-6">
+          <p class="font-script text-xl font-bold text-brand-800">Your future is in your hands 💚</p>
+        </div>
+        <button onclick="navigatePhoneScreen('welcome')" class="w-full py-3.5 btn-forest text-xs">Open Experience &rarr;</button>
+      </section>
+
+      <!-- GLOBAL BOTTOM 5-TAB BAR -->
+      <nav id="bottom-bar" class="w-full bg-white border-t border-bordercol px-4 py-2 flex items-center justify-around text-[10px] text-mutedtext shrink-0 select-none z-30">
+        <button onclick="navigatePhoneScreen('dashboard')" class="flex flex-col items-center gap-1 tab-active" id="phone-tab-home">
+          <i class="fa-solid fa-house text-base"></i><span>Home</span>
+        </button>
+        <button onclick="navigatePhoneScreen('subjects')" class="flex flex-col items-center gap-1" id="phone-tab-subjects">
+          <i class="fa-solid fa-book-open text-base"></i><span>Subjects</span>
+        </button>
+        <button onclick="navigatePhoneScreen('planner')" class="flex flex-col items-center gap-1" id="phone-tab-planner">
+          <i class="fa-regular fa-calendar-check text-base"></i><span>Planner</span>
+        </button>
+        <button onclick="navigatePhoneScreen('advisor')" class="flex flex-col items-center gap-1" id="phone-tab-ai">
+          <i class="fa-solid fa-robot text-base"></i><span>AI</span>
+        </button>
+        <button onclick="navigatePhoneScreen('campus')" class="flex flex-col items-center gap-1" id="phone-tab-more">
+          <i class="fa-solid fa-ellipsis text-base"></i><span>More</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 3: 15-SCREEN GALLERY GRID VIEW                      -->
+  <!-- ======================================================== -->
+  <div id="container-gallery" class="hidden w-full max-w-7xl mx-auto px-4 py-8 space-y-6 fade-in pb-16">
+    <div class="text-center py-2 space-y-1">
+      <h2 class="text-2xl font-extrabold text-darktext font-heading">AI Academic Advisor — 15-Screen Design Gallery</h2>
+      <p class="text-xs text-mutedtext">Click any screen card below to open it directly in the interactive device preview</p>
+    </div>
+
+    <!-- 5x3 Grid of 15 Screens -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      <div onclick="openFromGallery('welcome')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 1</span>
+        <h4 class="text-xs font-extrabold text-darktext">Welcome & Onboarding</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-3 flex flex-col justify-between items-center text-center">
+          <div class="w-12 h-12 bg-brand-800 text-white rounded-xl flex items-center justify-center text-lg mt-2">🎓</div>
+          <div><strong class="text-xs text-darktext">AI Academic Advisor</strong><p class="text-[9px] text-mutedtext mt-1">Your Personal AI Guide</p></div>
+          <div class="font-script text-xs text-brand-700">Better Plans Bigger Dreams ✨</div>
+          <span class="w-full py-1.5 btn-forest text-[10px] block">Get Started &rarr;</span>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('dashboard')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 2</span>
+        <h4 class="text-xs font-extrabold text-darktext">Home / Dashboard</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 flex flex-col justify-between">
+          <div class="p-2.5 bg-gradient-to-r from-brand-800 to-brand-900 text-white rounded-xl text-[10px] space-y-1">
+            <span class="font-bold">Academic Progress: 62%</span>
+            <div class="grid grid-cols-3 text-center text-[9px] pt-1 border-t border-white/20"><span>CGPA 8.5</span><span>Tasks 5</span><span>Deadlines 3</span></div>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-[9px]">
+            <div class="p-1.5 bg-white rounded-lg border border-bordercol">My Subjects</div>
+            <div class="p-1.5 bg-white rounded-lg border border-bordercol">Planner</div>
+            <div class="p-1.5 bg-white rounded-lg border border-bordercol">AI Assistant</div>
+            <div class="p-1.5 bg-white rounded-lg border border-bordercol">Career</div>
+          </div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol text-[10px]">Today: DSA (10:00 AM)</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('subjects')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 3</span>
+        <h4 class="text-xs font-extrabold text-darktext">My Subjects</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-1.5 text-[9px]">
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>DSA</span><span class="font-bold text-brand-800">SGPA 8.5</span></div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>DBMS</span><span class="font-bold text-brand-800">SGPA 9.0</span></div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>OS</span><span class="font-bold text-brand-800">SGPA 8.8</span></div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>Networks</span><span class="font-bold text-brand-800">SGPA 8.2</span></div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('planner')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 4</span>
+        <h4 class="text-xs font-extrabold text-darktext">Study Planner</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-2 text-[9px]">
+          <span class="font-bold text-brand-800 block">October 2026 &gt;</span>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between items-center"><span>DSA (10:00 AM)</span><span class="text-emerald-600 font-bold">&#10003;</span></div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between items-center"><span>DBMS (1:00 PM)</span><span class="text-slate-300">&#9675;</span></div>
+          <span class="w-full py-1.5 btn-forest text-[9px] block text-center mt-2">+ Add Task</span>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('advisor')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 5</span>
+        <h4 class="text-xs font-extrabold text-darktext">AI Assistant</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="p-2 bg-white rounded-xl border border-bordercol"><strong>Hello Soumojeet! 🎓</strong><p class="text-mutedtext mt-0.5">How can I help you today?</p></div>
+          <div class="space-y-1">
+            <div class="p-1 bg-white rounded border border-bordercol">Explain concept</div>
+            <div class="p-1 bg-white rounded border border-bordercol">Study plan</div>
+          </div>
+          <div class="text-center font-bold text-brand-800">🤖 Study Companion</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('campus')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 6</span>
+        <h4 class="text-xs font-extrabold text-darktext">Career Tools</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-1.5 text-[9px]">
+          <div class="p-1.5 bg-white rounded-xl border border-bordercol">Career Roadmap</div>
+          <div class="p-1.5 bg-white rounded-xl border border-bordercol">Attendance Calculator</div>
+          <div class="p-1.5 bg-white rounded-xl border border-bordercol">CGPA Planner</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('chat-dark')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 7</span>
+        <h4 class="text-xs font-extrabold text-darktext">AI Chat (Dark)</h4>
+        <div class="h-60 bg-[#0B1E14] text-white rounded-2xl mt-2 p-2.5 flex flex-col justify-between text-[9px]">
+          <span class="bg-[#1E4D36] p-2 rounded-xl text-right">Difference between process and thread?</span>
+          <span class="bg-[#132B1E] p-2 rounded-xl border border-[#1E4D36] text-[8px] leading-relaxed">Process: Independent program.<br>Thread: Lightweight part.</span>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('materials')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 8</span>
+        <h4 class="text-xs font-extrabold text-darktext">Study Materials</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-1.5 text-[9px]">
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>DSA Notes</span><span>⬇️ 2.4 MB</span></div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol flex justify-between"><span>DBMS Notes</span><span>⬇️ 1.8 MB</span></div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('quizzes')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 9</span>
+        <h4 class="text-xs font-extrabold text-darktext">Quizzes</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-center space-y-1">
+            <strong class="text-xs text-amber-900">Quick Quiz</strong>
+            <span class="block py-1 btn-forest text-[8px]">Start Quiz</span>
+          </div>
+          <div class="space-y-1 text-slate-500"><span>DSA Quiz 1: 8/10</span></div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('profile')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 10</span>
+        <h4 class="text-xs font-extrabold text-darktext">Profile</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 text-center flex flex-col justify-between text-[9px]">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-brand-200 mx-auto font-bold text-brand-800 flex items-center justify-center">SP</div>
+            <strong class="text-xs text-darktext block mt-1">Soumojeet Paul</strong>
+          </div>
+          <div class="p-1.5 bg-white rounded-lg border border-bordercol text-[8px]">Academic Goals: 8+ CGPA</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('notifications')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 11</span>
+        <h4 class="text-xs font-extrabold text-darktext">Notifications</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-2 text-[9px]">
+          <div class="p-2 bg-white rounded-xl border border-bordercol">🔔 Study Reminder: DSA in 30m</div>
+          <div class="p-2 bg-white rounded-xl border border-bordercol">📖 New DBMS Notes available</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('settings')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 12</span>
+        <h4 class="text-xs font-extrabold text-darktext">Settings</h4>
+        <div class="h-60 bg-white rounded-2xl mt-2 p-2.5 divide-y divide-slate-100 text-[9px]">
+          <div class="py-1.5">Account & Profile &gt;</div>
+          <div class="py-1.5">Appearance (Light) &gt;</div>
+          <div class="py-1.5 text-rose-600 font-bold">Logout</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('quote')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 13</span>
+        <h4 class="text-xs font-extrabold text-darktext">Daily Quote</h4>
+        <div class="h-60 bg-emerald-50 text-brand-900 rounded-2xl mt-2 p-3 flex flex-col justify-center text-center space-y-2 text-[10px]">
+          <span class="text-2xl">🌱</span>
+          <p class="font-bold leading-tight">“Discipline today builds the freedom you want tomorrow.”</p>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('activity')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 14</span>
+        <h4 class="text-xs font-extrabold text-darktext">Recent Activity</h4>
+        <div class="h-60 bg-[#F4F7F5] rounded-2xl mt-2 p-2.5 space-y-1.5 text-[9px]">
+          <div class="p-1.5 bg-white rounded border border-bordercol">Completed DSA Quiz</div>
+          <div class="p-1.5 bg-white rounded border border-bordercol">Viewed DBMS Notes</div>
+        </div>
+      </div>
+
+      <div onclick="openFromGallery('splash')" class="screen-card p-3.5 cursor-pointer hover:border-brand-700 hover:shadow-md transition">
+        <span class="text-[10px] font-bold text-brand-800 block mb-1">SCREEN 15</span>
+        <h4 class="text-xs font-extrabold text-darktext">Splash Screen</h4>
+        <div class="h-60 bg-emerald-50 rounded-2xl mt-2 p-3 text-center flex flex-col justify-center space-y-2">
+          <span class="text-3xl">🎓</span>
+          <strong class="text-xs text-brand-900">AI Academic Advisor</strong>
+          <span class="font-script text-xs text-brand-800">Your future is in your hands 💚</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD SUBJECT (Week 3 Requirement)    -->
+  <!-- ========================================== -->
+  <div id="modal-add-subject" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-bordercol">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-darktext" id="modal-subject-title">Add New Subject</h3>
+        <button onclick="closeModal('modal-add-subject')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleSaveSubjectForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="edit-subj-id" value="">
+        <div>
+          <label class="block text-[11px] font-bold text-darktext mb-1">Subject Name</label>
+          <input type="text" id="new-subj-name" required placeholder="e.g. Cloud Computing" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs focus:outline-none focus:border-brand-800">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-darktext mb-1">Marks (0-100)</label>
+            <input type="number" id="new-subj-marks" required min="0" max="100" step="0.5" placeholder="85.0" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs focus:outline-none focus:border-brand-800">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-darktext mb-1">Credits (1-6)</label>
+            <input type="number" id="new-subj-credits" required min="1" max="6" value="4" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs focus:outline-none focus:border-brand-800">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 btn-forest text-xs mt-2" id="btn-save-subject-submit">Save Subject</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: EDIT PROFILE (Week 2 Requirement)   -->
+  <!-- ========================================== -->
+  <div id="modal-edit-profile" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-bordercol">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-darktext">Edit Student Profile</h3>
+        <button onclick="closeModal('modal-edit-profile')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleSaveProfile(event)" class="space-y-2.5 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-mutedtext">Full Name</label>
+          <input type="text" id="prof-input-name" required value="Soumojeet Paul" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-mutedtext">Degree</label>
+            <input type="text" id="prof-input-degree" required value="B.Tech" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-mutedtext">Branch</label>
+            <input type="text" id="prof-input-branch" required value="CSE" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-mutedtext">Year / Sem</label>
+            <input type="number" id="prof-input-year" min="1" max="5" value="3" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-mutedtext">Daily Study Hours</label>
+            <input type="number" id="prof-input-hours" min="0.5" max="14" step="0.5" value="3.5" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-mutedtext">Career Goal</label>
+          <input type="text" id="prof-input-goal" value="AI/ML Engineer" class="w-full px-3 py-2 rounded-xl border border-bordercol text-xs">
+        </div>
+        <button type="submit" class="w-full py-3 btn-forest text-xs mt-2">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD TASK (Study Planner)            -->
+  <!-- ========================================== -->
+  <div id="modal-add-task" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-bordercol">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-darktext">Add Study Task</h3>
+        <button onclick="closeModal('modal-add-task')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddNewTask(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[11px] font-bold text-darktext mb-1">Task Title</label>
+          <input type="text" id="task-input-title" required placeholder="e.g. Practice Graph Traversals" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-darktext mb-1">Subject</label>
+            <input type="text" id="task-input-subject" value="DSA" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-darktext mb-1">Time</label>
+            <input type="text" id="task-input-time" value="2:00 PM - 3:30 PM" class="w-full px-3 py-2.5 rounded-xl border border-bordercol text-xs">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 btn-forest text-xs mt-2">Add to Schedule</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: INTERACTIVE QUIZ                    -->
+  <!-- ========================================== -->
+  <div id="modal-interactive-quiz" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-bordercol max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-bordercol pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-bold">Q</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-darktext" id="quiz-modal-title">DSA Quick Quiz</h3>
+            <p class="text-[10px] text-mutedtext">5 Questions &bull; Immediate Feedback</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-interactive-quiz')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="quiz-questions-body" class="space-y-4 text-xs">
+        <!-- Questions injected here -->
+      </div>
+
+      <div class="pt-2 border-t border-bordercol flex items-center justify-between">
+        <button type="button" onclick="closeModal('modal-interactive-quiz')" class="px-4 py-2 rounded-full border border-bordercol text-slate-600 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="submitQuizAnswers()" class="px-6 py-2.5 btn-forest text-xs" id="btn-submit-quiz">Submit Answers</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: STUDY MATERIAL VIEWER               -->
+  <!-- ========================================== -->
+  <div id="modal-material-viewer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-bordercol max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-bordercol pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-sm"><i class="fa-solid fa-book-open"></i></div>
+          <div>
+            <h3 class="text-sm font-extrabold text-darktext" id="mat-viewer-title">Study Material Guide</h3>
+            <p class="text-[10px] text-mutedtext" id="mat-viewer-subtitle">Key Concepts & Formulas</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-material-viewer')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="mat-viewer-body" class="space-y-3 text-xs text-slate-700 leading-relaxed">
+        <!-- Content injected here -->
+      </div>
+
+      <div class="pt-2 border-t border-bordercol flex items-center justify-between">
+        <button onclick="window.print()" class="px-4 py-2 rounded-full border border-bordercol text-slate-600 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i> <span>Print / Save PDF</span>
+        </button>
+        <button onclick="closeModal('modal-material-viewer')" class="px-6 py-2.5 btn-forest text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- AI CHAT DRAWER / FLOATING MODAL (Dark)     -->
+  <!-- ========================================== -->
+  <div id="chat-drawer" class="hidden fixed bottom-4 right-4 z-50 w-full max-w-md bg-[#0B1E14] text-white rounded-3xl shadow-2xl border border-emerald-800/60 overflow-hidden flex flex-col h-[560px]">
+    <div class="px-5 py-3.5 bg-[#16422D] flex items-center justify-between border-b border-emerald-800/40">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-[#1E4D36] flex items-center justify-center text-emerald-300 text-sm">🤖</div>
+        <div>
+          <h4 class="text-xs font-extrabold text-white">AI Academic Counselor</h4>
+          <p class="text-[10px] text-emerald-300">Context-Aware AI Assistant</p>
+        </div>
+      </div>
+      <button onclick="closeChatDrawer()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="drawer-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0">🤖</div>
+        <div class="bg-[#132B1E] text-slate-100 rounded-2xl rounded-tl-xs p-3 leading-relaxed max-w-[85%] border border-[#1E4D36]" id="drawer-welcome-msg">
+          Hello! I am your AI Academic Advisor. Ask me to explain concepts, suggest study hours, optimize your CGPA, or detect weak subjects!
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 bg-[#0B1E14] border-t border-[#1E4D36]">
+      <form onsubmit="handleDrawerChatSubmit(event)" class="relative flex items-center gap-2">
+        <input type="text" id="drawer-chat-input" placeholder="Ask your academic counselor..." class="w-full pl-4 pr-10 py-3 bg-[#132B1E] border border-[#1E4D36] rounded-full text-xs text-white placeholder-slate-400 focus:outline-none">
+        <button type="submit" class="w-9 h-9 rounded-full bg-[#16422D] hover:bg-emerald-700 text-white flex items-center justify-center text-xs shadow shrink-0">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT BUTTON (When drawer is closed) -->
+  <button id="floating-chat-btn" onclick="openChatDrawer()" class="fixed bottom-6 right-6 z-40 px-4 py-3 rounded-full bg-brand-800 hover:bg-brand-700 text-white font-bold text-xs shadow-xl flex items-center gap-2 transition hover:scale-105 border border-brand-600">
+    <i class="fa-solid fa-robot text-emerald-300"></i>
+    <span>AI Assistant</span>
+  </button>
+
+  <!-- ========================================== -->
+  <!-- FOOTER                                     -->
+  <!-- ========================================== -->
+  <footer class="w-full bg-white border-t border-bordercol py-6 px-4 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedtext">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-brand-800"></i>
+        <span class="font-bold text-darktext">AI Academic Advisor</span>
+        <span>&bull; Academic Management & Analysis Platform</span>
+      </div>
+      <div>
+        <span>Design System: Forest Green (#16422D) & Mint (#F4F7F5)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT CONTROLLER                      -->
+  <!-- ========================================== -->
+  <script>
+    let currentViewMode = 'website';
+    let currentPhoneScreen = 'dashboard';
+    let webChartInstance = null;
+    let cachedSubjects = [];
+    let cachedTasks = [];
+
+    // Toast Notification System
+    function showToast(message, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      const isErr = type === 'error';
+      t.className = `toast-msg ${isErr ? 'bg-rose-900 text-white border border-rose-700' : 'bg-brand-900 text-white border border-emerald-700'}`;
+      t.innerHTML = `<span>${isErr ? '⚠️' : '✅'}</span><span>${escapeHtml(message)}</span>`;
+      c.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => t.remove(), 300);
+      }, 3500);
+    }
+
+    // View Mode Switcher
+    function switchViewMode(mode) {
+      currentViewMode = mode;
+      const vWebsite = document.getElementById('container-website');
+      const vPhone = document.getElementById('container-phone');
+      const vGallery = document.getElementById('container-gallery');
+      const btnWeb = document.getElementById('btn-view-website');
+      const btnPhone = document.getElementById('btn-view-phone');
+      const btnGal = document.getElementById('btn-view-gallery');
+
+      vWebsite.classList.add('hidden');
+      vPhone.classList.add('hidden');
+      vGallery.classList.add('hidden');
+
+      [btnWeb, btnPhone, btnGal].forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-darktext';
+      });
+
+      if (mode === 'website') {
+        vWebsite.classList.remove('hidden');
+        btnWeb.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-brand-800 text-white shadow-xs';
+      } else if (mode === 'phone') {
+        vPhone.classList.remove('hidden');
+        btnPhone.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-brand-800 text-white shadow-xs';
+      } else if (mode === 'gallery') {
+        vGallery.classList.remove('hidden');
+        btnGal.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-brand-800 text-white shadow-xs';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Phone Screen Navigation
+    function navigatePhoneScreen(screenId) {
+      currentPhoneScreen = screenId;
+      document.querySelectorAll('.phone-screen').forEach(el => el.classList.add('hidden'));
+
+      const target = document.getElementById(`phone-view-${screenId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('[id^="chip-"]').forEach(el => {
+        el.classList.remove('bg-brand-800', 'text-white');
+        el.classList.add('bg-white', 'text-mutedtext');
+      });
+      const chip = document.getElementById(`chip-${screenId}`);
+      if (chip) {
+        chip.classList.remove('bg-white', 'text-mutedtext');
+        chip.classList.add('bg-brand-800', 'text-white');
+      }
+
+      // Update bottom bar tabs active state
+      document.querySelectorAll('#bottom-bar button').forEach(b => b.classList.remove('tab-active', 'text-brand-800', 'font-bold'));
+      const tabMap = {
+        'dashboard': 'phone-tab-home',
+        'welcome': 'phone-tab-home',
+        'subjects': 'phone-tab-subjects',
+        'planner': 'phone-tab-planner',
+        'activity': 'phone-tab-planner',
+        'advisor': 'phone-tab-ai',
+        'chat-dark': 'phone-tab-ai',
+        'campus': 'phone-tab-more',
+        'materials': 'phone-tab-more',
+        'quizzes': 'phone-tab-more',
+        'profile': 'phone-tab-more',
+        'notifications': 'phone-tab-more',
+        'settings': 'phone-tab-more',
+        'quote': 'phone-tab-more'
+      };
+      const activeTabId = tabMap[screenId] || 'phone-tab-home';
+      const tabEl = document.getElementById(activeTabId);
+      if (tabEl) {
+        tabEl.classList.add('tab-active', 'text-brand-800', 'font-bold');
+      }
+
+      const bottomBar = document.getElementById('bottom-bar');
+      const statusBar = document.getElementById('status-bar');
+
+      if (screenId === 'welcome' || screenId === 'splash' || screenId === 'chat-dark') {
+        bottomBar.classList.add('hidden');
+      } else {
+        bottomBar.classList.remove('hidden');
+      }
+
+      if (screenId === 'chat-dark') {
+        statusBar.className = 'px-6 pt-3 pb-1 flex justify-between items-center text-[12px] font-semibold text-white select-none shrink-0 bg-[#0B1E14]';
+      } else {
+        statusBar.className = 'px-6 pt-3 pb-1 flex justify-between items-center text-[12px] font-semibold text-darktext select-none shrink-0 bg-[#F4F7F5]';
+      }
+
+      const pContainer = document.getElementById('phone-container');
+      if (pContainer) pContainer.scrollTop = 0;
+    }
+
+    function openFromGallery(screenId) {
+      switchViewMode('phone');
+      navigatePhoneScreen(screenId);
+    }
+
+    function scrollToSection(id) {
+      if (currentViewMode !== 'website') switchViewMode('website');
+
+      // Highlight active nav item
+      document.querySelectorAll('.web-nav-item').forEach(el => el.classList.remove('active'));
+      const navMap = {
+        'hero-section': 'nav-home',
+        'dashboard-section': 'nav-dash',
+        'subjects-section': 'nav-subj',
+        'planner-section': 'nav-plan',
+        'perf-section': 'nav-perf',
+        'materials-section': 'nav-mat',
+        'quizzes-section': 'nav-quiz',
+        'career-section': 'nav-car'
+      };
+      const activeNavId = navMap[id];
+      if (activeNavId) {
+        const navEl = document.getElementById(activeNavId);
+        if (navEl) navEl.classList.add('active');
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+
+    // Modal Helpers
+    function openModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('hidden'); }
+    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.add('hidden'); }
+    function openAddSubjectModal() {
+      document.getElementById('edit-subj-id').value = '';
+      document.getElementById('new-subj-name').value = '';
+      document.getElementById('new-subj-marks').value = '';
+      document.getElementById('new-subj-credits').value = '4';
+      document.getElementById('modal-subject-title').textContent = 'Add New Subject';
+      document.getElementById('btn-save-subject-submit').textContent = 'Save Subject';
+      openModal('modal-add-subject');
+    }
+    function openEditSubjectModal(subj) {
+      document.getElementById('edit-subj-id').value = subj.id;
+      document.getElementById('new-subj-name').value = subj.name;
+      document.getElementById('new-subj-marks').value = subj.marks;
+      document.getElementById('new-subj-credits').value = subj.credits;
+      document.getElementById('modal-subject-title').textContent = 'Edit Subject';
+      document.getElementById('btn-save-subject-submit').textContent = 'Update Subject';
+      openModal('modal-add-subject');
+    }
+    function openEditProfileModal() { openModal('modal-edit-profile'); }
+    function openAddTaskModal() { openModal('modal-add-task'); }
+
+    // Chat Drawer
+    function openChatDrawer() {
+      document.getElementById('chat-drawer').classList.remove('hidden');
+      document.getElementById('floating-chat-btn').classList.add('hidden');
+    }
+    function closeChatDrawer() {
+      document.getElementById('chat-drawer').classList.add('hidden');
+      document.getElementById('floating-chat-btn').classList.remove('hidden');
+    }
+
+    function sendWebsiteQuickPrompt(promptText) {
+      openChatDrawer();
+      const input = document.getElementById('drawer-chat-input');
+      input.value = promptText;
+      const fakeEvent = { preventDefault: () => {} };
+      handleDrawerChatSubmit(fakeEvent);
+    }
+
+    // ==========================================
+    // API: CRUD SUBJECTS (Week 3 Deliverable)
+    // ==========================================
+    async function loadSubjectsData() {
+      try {
+        const res = await fetch('/api/subjects');
+        if (!res.ok) return;
+        cachedSubjects = await res.json();
+        renderSubjects(cachedSubjects);
+      } catch (e) {
+        console.warn('Subjects load fallback:', e);
+      }
+    }
+
+    function renderSubjects(subjects) {
+      const container = document.getElementById('web-subjects-container');
+      const phoneContainer = document.getElementById('phone-subjects-container');
+      if (!container) return;
+
+      if (!subjects || subjects.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl border border-dashed border-bordercol text-center sm:col-span-2 space-y-2">
+            <p class="text-xs text-mutedtext">No subjects found. Add your enrolled coursework to track marks and calculate GPA.</p>
+            <button onclick="openAddSubjectModal()" class="px-4 py-2 btn-forest text-xs">+ Add Subject</button>
+          </div>
+        `;
+        if (phoneContainer) phoneContainer.innerHTML = container.innerHTML;
+        return;
+      }
+
+      const getSubjectIconStyle = (name) => {
+        const n = name.toLowerCase();
+        if (n.includes('data') || n.includes('algorithm') || n.includes('dsa') || n.includes('code')) {
+          return { bg: '#EFF6FF', text: '#3B82F6', icon: 'fa-code' };
+        } else if (n.includes('database') || n.includes('dbms') || n.includes('sql')) {
+          return { bg: '#F5F3FF', text: '#8B5CF6', icon: 'fa-database' };
+        } else if (n.includes('operating') || n.includes('os') || n.includes('system')) {
+          return { bg: '#FEF2F2', text: '#EF4444', icon: 'fa-microchip' };
+        } else if (n.includes('network') || n.includes('cn')) {
+          return { bg: '#ECFEFF', text: '#06B6D4', icon: 'fa-network-wired' };
+        } else if (n.includes('math') || n.includes('calc') || n.includes('discrete')) {
+          return { bg: '#FFFBEB', text: '#F59E0B', icon: 'fa-calculator' };
+        }
+        return { bg: '#F0FDF4', text: '#16422D', icon: 'fa-book-bookmark' };
+      };
+
+      let html = '';
+      let phoneHtml = '';
+
+      subjects.forEach(s => {
+        const style = getSubjectIconStyle(s.name);
+        const sgpa = (s.marks / 10).toFixed(1);
+        const isWeak = s.marks < 75;
+
+        html += `
+          <div class="p-4 rounded-2xl border border-bordercol bg-white flex items-center justify-between hover:border-brand-300 transition group">
+            <div class="flex items-center gap-3">
+              <div class="icon-box" style="background-color: ${style.bg}; color: ${style.text};">
+                <i class="fa-solid ${style.icon}"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-darktext">${escapeHtml(s.name)}</h4>
+                <p class="text-[11px] text-mutedtext mt-0.5">SGPA: ${sgpa} &bull; Credits: ${s.credits || 4}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isWeak ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${s.marks}%
+              </span>
+              <button onclick="handleEditSubjectClick(${s.id})" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-brand-800 p-1 text-xs transition" title="Edit">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button onclick="handleDeleteSubjectClick(${s.id})" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-600 p-1 text-xs transition" title="Delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+
+        phoneHtml += `
+          <div class="screen-card p-3.5 flex items-center justify-between cursor-pointer" onclick="handleEditSubjectClick(${s.id})">
+            <div class="flex items-center gap-3">
+              <div class="icon-box" style="background-color: ${style.bg}; color: ${style.text};">
+                <i class="fa-solid ${style.icon}"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-darktext">${escapeHtml(s.name)}</h4>
+                <p class="text-[10px] text-mutedtext">SGPA: ${sgpa} | Credits: ${s.credits || 4}</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-mutedtext"></i>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (phoneContainer) phoneContainer.innerHTML = phoneHtml;
+    }
+
+    function handleEditSubjectClick(id) {
+      const s = cachedSubjects.find(x => x.id === id);
+      if (s) openEditSubjectModal(s);
+    }
+
+    async function handleDeleteSubjectClick(id) {
+      if (!confirm('Are you sure you want to delete this subject?')) return;
+      try {
+        const res = await fetch(`/api/subjects/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          showToast('Subject deleted successfully');
+          loadSubjectsData();
+          loadPerformanceData();
+        }
+      } catch (e) {
+        showToast('Failed to delete subject', 'error');
+      }
+    }
+
+    async function handleSaveSubjectForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-subj-id').value;
+      const name = document.getElementById('new-subj-name').value.trim();
+      const marks = parseFloat(document.getElementById('new-subj-marks').value);
+      const credits = parseInt(document.getElementById('new-subj-credits').value, 10);
+
+      try {
+        let res;
+        if (id) {
+          res = await fetch(`/api/subjects/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, marks, credits })
+          });
+        } else {
+          res = await fetch('/api/subjects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, marks, credits })
+          });
+        }
+
+        if (res.ok) {
+          closeModal('modal-add-subject');
+          showToast(id ? 'Subject updated successfully' : 'Subject added successfully');
+          loadSubjectsData();
+          loadPerformanceData();
+        } else {
+          showToast('Failed to save subject', 'error');
+        }
+      } catch (err) {
+        showToast('Network error while saving subject', 'error');
+      }
+    }
+
+    function setWebSubjectFilter(btn, filter) {
+      btn.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (filter === 'all' || !cachedSubjects.length) {
+        renderSubjects(cachedSubjects);
+      } else if (filter === 'current') {
+        renderSubjects(cachedSubjects.filter(s => s.marks < 90));
+      } else if (filter === 'completed') {
+        renderSubjects(cachedSubjects.filter(s => s.marks >= 90));
+      }
+    }
+
+    // ==========================================
+    // API: CRUD TASKS & PLANNER (Screen 4)
+    // ==========================================
+    async function loadTasksData() {
+      try {
+        const res = await fetch('/api/tasks');
+        if (!res.ok) return;
+        const data = await res.json();
+        cachedTasks = Array.isArray(data) ? data : (data && data.tasks ? data.tasks : []);
+        renderTasks(cachedTasks);
+        updateDashboardTasksAndSchedule(cachedTasks);
+      } catch (e) {
+        console.warn('Tasks load fallback:', e);
+      }
+    }
+
+    function updateDashboardTasksAndSchedule(tasks) {
+      const taskArr = tasks || [];
+      const pendingTasks = taskArr.filter(t => (t.status || '').toLowerCase() !== 'completed');
+      const totalCount = pendingTasks.length;
+      const deadlinesCount = pendingTasks.filter(t => t.deadline || t.due_date).length;
+
+      // Update Desktop Stats
+      const dTasks = document.getElementById('dash-tasks-val');
+      if (dTasks) dTasks.textContent = totalCount;
+      const dDeadlines = document.getElementById('dash-deadlines-val');
+      if (dDeadlines) dDeadlines.textContent = deadlinesCount;
+
+      // Update Phone Stats
+      const pTasks = document.getElementById('phone-dash-tasks-val');
+      if (pTasks) pTasks.textContent = totalCount;
+      const pDeadlines = document.getElementById('phone-dash-deadlines-val');
+      if (pDeadlines) pDeadlines.textContent = deadlinesCount;
+
+      // Format Date
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const dtDate = document.getElementById('dash-schedule-date');
+      if (dtDate) dtDate.textContent = dateStr;
+
+      // Update Today's Schedule Card
+      if (pendingTasks.length > 0) {
+        const nextTask = pendingTasks[0];
+        const subjectName = nextTask.subject || 'Coursework';
+        const taskTitle = nextTask.title || 'Revision Session';
+        const taskTime = nextTask.deadline || nextTask.due_date || '10:00 AM - 11:30 AM';
+        const priorityStr = nextTask.priority ? `${nextTask.priority} Priority` : 'Scheduled';
+
+        const dtTitle = document.getElementById('dash-schedule-title');
+        if (dtTitle) dtTitle.textContent = `${subjectName} • ${taskTitle}`;
+        const dtSub = document.getElementById('dash-schedule-subtitle');
+        if (dtSub) dtSub.textContent = `${taskTime} • ${priorityStr}`;
+
+        const ptTitle = document.getElementById('phone-dash-schedule-title');
+        if (ptTitle) ptTitle.textContent = subjectName;
+        const ptSub = document.getElementById('phone-dash-schedule-subtitle');
+        if (ptSub) ptSub.textContent = `${taskTime} • ${taskTitle}`;
+      } else if (cachedSubjects && cachedSubjects.length > 0) {
+        const sub = cachedSubjects[0];
+        const dtTitle = document.getElementById('dash-schedule-title');
+        if (dtTitle) dtTitle.textContent = `${sub.name} • Course Study & Revision`;
+        const dtSub = document.getElementById('dash-schedule-subtitle');
+        if (dtSub) dtSub.textContent = `Daily Target: 45m Practice • SGPA ${(sub.marks / 10).toFixed(1)}`;
+
+        const ptTitle = document.getElementById('phone-dash-schedule-title');
+        if (ptTitle) ptTitle.textContent = sub.name;
+        const ptSub = document.getElementById('phone-dash-schedule-subtitle');
+        if (ptSub) ptSub.textContent = '10:00 AM - 11:30 AM • Study Session';
+      } else {
+        const dtTitle = document.getElementById('dash-schedule-title');
+        if (dtTitle) dtTitle.textContent = 'All Caught Up! No pending tasks';
+        const dtSub = document.getElementById('dash-schedule-subtitle');
+        if (dtSub) dtSub.textContent = 'Great job staying on track. Add a new study session anytime!';
+
+        const ptTitle = document.getElementById('phone-dash-schedule-title');
+        if (ptTitle) ptTitle.textContent = 'All Caught Up! 🌟';
+        const ptSub = document.getElementById('phone-dash-schedule-subtitle');
+        if (ptSub) ptSub.textContent = 'No pending deadlines today.';
+      }
+    }
+
+    function renderTasks(tasks) {
+      const c = document.getElementById('web-tasks-container');
+      const pc = document.getElementById('phone-tasks-container');
+      if (!c) return;
+
+      if (!tasks || tasks.length === 0) {
+        c.innerHTML = `
+          <div class="p-6 rounded-2xl border border-dashed border-bordercol text-center sm:col-span-2 space-y-2">
+            <p class="text-xs text-mutedtext">No tasks scheduled for today. Add a study session or revision task.</p>
+            <button onclick="openAddTaskModal()" class="px-4 py-2 btn-forest text-xs">+ Add Task</button>
+          </div>
+        `;
+        if (pc) pc.innerHTML = c.innerHTML;
+        return;
+      }
+
+      let html = '';
+      let phoneHtml = '';
+
+      tasks.forEach(t => {
+        const isDone = (t.status || '').toLowerCase() === 'completed';
+        const dueText = t.deadline || t.due_date || 'Today';
+        const nextStatus = isDone ? 'Pending' : 'Completed';
+
+        html += `
+          <div class="p-3.5 rounded-2xl border border-bordercol bg-white flex items-center justify-between hover:border-brand-200 transition">
+            <div class="${isDone ? 'line-through text-slate-400' : ''}">
+              <h4 class="text-xs font-bold text-darktext">${escapeHtml(t.title)}</h4>
+              <p class="text-[11px] text-mutedtext">${escapeHtml(t.subject || 'Study')} &bull; ${escapeHtml(dueText)} &bull; <span class="font-semibold text-brand-800">${escapeHtml(t.priority || 'Medium')}</span></p>
+            </div>
+            <button onclick="toggleTaskStatus(${t.id}, '${nextStatus}')" class="w-6 h-6 rounded-full flex items-center justify-center text-xs transition ${isDone ? 'bg-brand-800 text-white' : 'border-2 border-slate-300 hover:border-brand-800'}" title="${isDone ? 'Mark as Pending' : 'Mark as Completed'}">
+              ${isDone ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+            </button>
+          </div>
+        `;
+
+        phoneHtml += `
+          <div class="screen-card p-3.5 flex items-center justify-between">
+            <div class="${isDone ? 'line-through text-slate-400' : ''}">
+              <h4 class="text-xs font-bold text-darktext">${escapeHtml(t.title)}</h4>
+              <p class="text-[10px] text-mutedtext">${escapeHtml(t.subject || '')} &bull; ${escapeHtml(dueText)}</p>
+            </div>
+            <button onclick="toggleTaskStatus(${t.id}, '${nextStatus}')" class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isDone ? 'bg-brand-800 text-white' : 'border-2 border-slate-300'}" title="${isDone ? 'Mark as Pending' : 'Mark as Completed'}">
+              ${isDone ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+            </button>
+          </div>
+        `;
+      });
+
+      c.innerHTML = html;
+      if (pc) pc.innerHTML = phoneHtml;
+    }
+
+    async function toggleTaskStatus(id, newStatus) {
+      try {
+        const formattedStatus = newStatus.toLowerCase() === 'completed' ? 'Completed' : 'Pending';
+        const res = await fetch(`/api/tasks/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: formattedStatus })
+        });
+        if (res.ok) {
+          showToast(formattedStatus === 'Completed' ? 'Task marked as completed! 🎯 (+50 XP)' : 'Task reopened');
+          await loadTasksData();
+          await loadPerformanceData();
+        }
+      } catch (e) {
+        showToast('Failed to update task status', 'error');
+      }
+    }
+
+    async function handleAddNewTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('task-input-title').value.trim();
+      const subject = document.getElementById('task-input-subject').value.trim();
+      const time = document.getElementById('task-input-time').value.trim();
+
+      try {
+        const res = await fetch('/api/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: title,
+            subject: subject || 'General',
+            deadline: time || 'Today',
+            due_date: time || 'Today',
+            priority: 'High',
+            status: 'Pending'
+          })
+        });
+
+        if (res.ok) {
+          closeModal('modal-add-task');
+          document.getElementById('task-input-title').value = '';
+          showToast(`Added task: "${title}" ✨`);
+          await loadTasksData();
+          await loadPerformanceData();
+        } else {
+          showToast('Could not save task', 'error');
+        }
+      } catch (err) {
+        showToast('Error creating task', 'error');
+      }
+    }
+
+    // ==========================================
+    // API: STUDENT PROFILE (Week 2 Deliverable)
+    // ==========================================
+    async function loadProfileData() {
+      try {
+        const res = await fetch('/api/student');
+        if (!res.ok) return;
+        const s = await res.json();
+        const firstName = s.name ? s.name.split(' ')[0] : 'Souman';
+        const initials = s.name ? s.name.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase() : 'SD';
+
+        const hour = new Date().getHours();
+        const greetingTime = hour < 12 ? 'Good Morning,' : (hour < 17 ? 'Good Afternoon,' : 'Good Evening,');
+
+        // Desktop elements
+        const dtGreeting = document.getElementById('dash-greeting-time');
+        if (dtGreeting) dtGreeting.textContent = greetingTime;
+        const dgName = document.getElementById('dash-greeting-name');
+        if (dgName) dgName.textContent = firstName;
+        const daInit = document.getElementById('dash-avatar-initials');
+        if (daInit) daInit.textContent = initials;
+        const navName = document.getElementById('nav-user-name');
+        if (navName) navName.textContent = firstName;
+        const navInit = document.getElementById('nav-avatar-initials');
+        if (navInit) navInit.textContent = initials;
+        const wpName = document.getElementById('web-prof-name');
+        if (wpName) wpName.textContent = s.name || 'Souman Deb';
+        const pcInit = document.getElementById('profile-card-initials');
+        if (pcInit) pcInit.textContent = initials;
+
+        // Phone elements
+        const ptGreeting = document.getElementById('phone-dash-greeting-time');
+        if (ptGreeting) ptGreeting.textContent = greetingTime;
+        const pgName = document.getElementById('phone-dash-greeting-name');
+        if (pgName) pgName.textContent = firstName;
+        const paInit = document.getElementById('phone-dash-avatar-initials');
+        if (paInit) paInit.textContent = initials;
+
+        const pag = document.getElementById('phone-assistant-greeting');
+        if (pag) pag.textContent = `Hello ${firstName}! 🎓`;
+        const dwm = document.getElementById('drawer-welcome-msg');
+        if (dwm) dwm.textContent = `Hello ${firstName}! I am your AI Academic Advisor. Ask me to explain concepts, suggest study hours, optimize your CGPA, or detect weak subjects!`;
+
+        if (s.degree && s.branch) {
+          const desc = `${s.degree} ${s.branch} | Year ${s.year || 3}`;
+          const nd = document.getElementById('nav-user-degree');
+          if (nd) nd.textContent = `${s.degree} ${s.branch}`;
+          const wpd = document.getElementById('web-prof-desc');
+          if (wpd) wpd.textContent = desc;
+        }
+        if (s.career_goal) {
+          const wpg = document.getElementById('web-prof-goals');
+          if (wpg) wpg.textContent = `Target: ${s.career_goal} | Daily Study Budget: ${s.study_hours || 3.5} hrs/day.`;
+        }
+      } catch (err) {
+        console.warn('Profile load fallback:', err);
+      }
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('prof-input-name').value.trim();
+      const degree = document.getElementById('prof-input-degree').value.trim();
+      const branch = document.getElementById('prof-input-branch').value.trim();
+      const year = parseInt(document.getElementById('prof-input-year').value, 10);
+      const study_hours = parseFloat(document.getElementById('prof-input-hours').value);
+      const career_goal = document.getElementById('prof-input-goal').value.trim();
+
+      try {
+        const res = await fetch('/api/student', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, degree, branch, year, semester: year * 2, study_hours, career_goal })
+        });
+        if (res.ok) {
+          closeModal('modal-edit-profile');
+          showToast('Profile updated successfully! ✨');
+          loadProfileData();
+        }
+      } catch (err) {
+        showToast('Error updating profile', 'error');
+      }
+    }
+
+    // ==========================================
+    // API: PERFORMANCE & CHART (Week 4 Deliverable)
+    // ==========================================
+    async function loadPerformanceData() {
+      try {
+        const res = await fetch('/api/performance');
+        if (!res.ok) return;
+        const d = await res.json();
+
+        const gpa = d.estimated_gpa ? Number(d.estimated_gpa).toFixed(1) : (d.average ? (d.average / 10).toFixed(1) : '8.5');
+        const avg = d.average !== undefined ? Number(d.average).toFixed(1) : '85.8';
+        const progressPct = d.progress_score !== undefined ? Math.round(d.progress_score) : Math.round(d.average || 62);
+
+        // Update Desktop Dashboard Banner
+        const elGpa = document.getElementById('dash-cgpa-val');
+        if (elGpa) elGpa.textContent = gpa;
+        const elProgPct = document.getElementById('dash-progress-pct');
+        if (elProgPct) elProgPct.textContent = `${progressPct}%`;
+        const elProgFill = document.getElementById('dash-progress-fill');
+        if (elProgFill) elProgFill.style.width = `${Math.min(100, Math.max(0, progressPct))}%`;
+
+        // Update Phone Dashboard Banner
+        const phoneGpa = document.getElementById('phone-dash-cgpa-val');
+        if (phoneGpa) phoneGpa.textContent = gpa;
+        const phoneProgPct = document.getElementById('phone-dash-progress-pct');
+        if (phoneProgPct) phoneProgPct.textContent = `${progressPct}%`;
+        const phoneProgFill = document.getElementById('phone-dash-progress-fill');
+        if (phoneProgFill) phoneProgFill.style.width = `${Math.min(100, Math.max(0, progressPct))}%`;
+
+        // Update Performance Section Card
+        const elAvg = document.getElementById('web-perf-avg');
+        if (elAvg) elAvg.textContent = `Average: ${avg}%`;
+
+        if (d.strongest) {
+          const strongName = document.getElementById('web-strongest-subj');
+          if (strongName) strongName.textContent = `${d.strongest.name} (${Number(d.strongest.marks).toFixed(0)}%)`;
+          const strongBadge = document.getElementById('web-strongest-badge');
+          if (strongBadge) strongBadge.textContent = `SGPA ${(d.strongest.marks / 10).toFixed(1)}`;
+        }
+        if (d.weakest) {
+          const weakName = document.getElementById('web-weakest-subj');
+          if (weakName) weakName.textContent = `${d.weakest.name} (${Number(d.weakest.marks).toFixed(0)}%)`;
+          const weakBadge = document.getElementById('web-weakest-badge');
+          if (weakBadge) weakBadge.textContent = `SGPA ${(d.weakest.marks / 10).toFixed(1)}`;
+        }
+
+        const weakDesc = document.getElementById('web-weak-subj-desc');
+        if (weakDesc) {
+          if (d.weak_subjects && d.weak_subjects.length > 0) {
+            const names = d.weak_subjects.map(s => s.name).join(', ');
+            weakDesc.textContent = `Subjects needing improvement: ${names}. Recommended: allocate +45 mins daily revision and focus on foundational concepts.`;
+          } else {
+            weakDesc.textContent = `All subjects are safely on track with marks >= 75%! Keep up the consistent study routine.`;
+          }
+        }
+
+        renderChart(d.subjects || []);
+      } catch (err) {
+        console.warn('Performance load fallback:', err);
+      }
+    }
+
+    function renderChart(subjects) {
+      const canvas = document.getElementById('webPerformanceChart');
+      if (!canvas) return;
+
+      const labels = subjects.length ? subjects.map(s => s.name.split(' ')[0]) : ['DSA', 'DBMS', 'OS', 'CN', 'Maths'];
+      const data = subjects.length ? subjects.map(s => s.marks) : [85, 90, 88, 82, 86];
+
+      if (webChartInstance) webChartInstance.destroy();
+
+      webChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Marks (%)',
+            data: data,
+            backgroundColor: '#16422D',
+            borderRadius: 8,
+            maxBarThickness: 32
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { font: { size: 10 }, color: '#6B7F74', stepSize: 25 },
+              grid: { color: '#E5EFE8' }
+            },
+            x: {
+              ticks: { font: { size: 11, weight: 'bold' }, color: '#15261E' },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // INTERACTIVE QUIZ MODAL
+    // ==========================================
+    const QUIZ_BANK = {
+      'DSA': [
+        { q: 'What is the worst-case time complexity of QuickSort?', opts: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(log n)'], ans: 2 },
+        { q: 'Which data structure is primarily used for Breadth-First Search (BFS)?', opts: ['Stack', 'Queue', 'Priority Queue', 'Array'], ans: 1 },
+        { q: 'What is the height of a balanced binary search tree with n nodes?', opts: ['O(1)', 'O(log n)', 'O(n)', 'O(n^2)'], ans: 1 },
+        { q: 'Which of the following is NOT an in-place sorting algorithm?', opts: ['MergeSort', 'HeapSort', 'BubbleSort', 'InsertionSort'], ans: 0 },
+        { q: 'What is the time complexity of searching in an ideal Hash Table?', opts: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], ans: 0 }
+      ],
+      'DBMS': [
+        { q: 'Which normal form eliminates transitive dependency?', opts: ['1NF', '2NF', '3NF', 'BCNF'], ans: 2 },
+        { q: 'What does ACID stand for in transaction processing?', opts: ['Atomicity, Consistency, Isolation, Durability', 'Accuracy, Control, Integration, Data', 'Access, Cache, Index, Driver', 'None of these'], ans: 0 },
+        { q: 'Which SQL clause is used to filter aggregate records?', opts: ['WHERE', 'HAVING', 'GROUP BY', 'ORDER BY'], ans: 1 },
+        { q: 'Which type of index is physically ordered on disk?', opts: ['Secondary Index', 'Clustered Index', 'Hash Index', 'B-Tree Index'], ans: 1 }
+      ],
+      'Operating Systems': [
+        { q: 'What is the primary difference between a process and a thread?', opts: ['Threads have separate address spaces', 'Threads share memory space within the process', 'Processes are lighter than threads', 'None of the above'], ans: 1 },
+        { q: 'Which scheduling algorithm is completely free from starvation?', opts: ['SJF', 'Round Robin', 'Priority Scheduling', 'Multilevel Queue'], ans: 1 },
+        { q: 'Which condition is NOT required for a deadlock to occur?', opts: ['Mutual Exclusion', 'Hold and Wait', 'No Preemption', 'Preemptive Resource Allocation'], ans: 3 }
+      ]
+    };
+
+    let activeQuizQuestions = [];
+
+    function openQuizModal(subject = 'DSA') {
+      const questions = QUIZ_BANK[subject] || QUIZ_BANK['DSA'];
+      activeQuizQuestions = questions;
+      document.getElementById('quiz-modal-title').textContent = `${subject} Quick Quiz`;
+
+      let html = '';
+      questions.forEach((item, qIdx) => {
+        html += `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-bordercol space-y-2">
+            <p class="font-bold text-darktext">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+            <div class="space-y-1.5 pl-1">
+              ${item.opts.map((opt, oIdx) => `
+                <label class="flex items-center gap-2 cursor-pointer text-[11px] text-slate-700 hover:text-darktext">
+                  <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" class="text-brand-800 focus:ring-brand-800">
+                  <span>${escapeHtml(opt)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('quiz-questions-body').innerHTML = html;
+      openModal('modal-interactive-quiz');
+    }
+
+    function submitQuizAnswers() {
+      let score = 0;
+      let unanswered = 0;
+
+      activeQuizQuestions.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        if (!selected) {
+          unanswered++;
+        } else if (parseInt(selected.value, 10) === item.ans) {
+          score++;
+        }
+      });
+
+      if (unanswered > 0) {
+        if (!confirm(`You left ${unanswered} question(s) blank. Submit anyway?`)) return;
+      }
+
+      closeModal('modal-interactive-quiz');
+      showToast(`Quiz completed! You scored ${score}/${activeQuizQuestions.length} 🏆`);
+
+      const r1 = document.getElementById('quiz-result-row-1');
+      if (r1) {
+        r1.innerHTML = `<span class="font-bold text-darktext">Recent Quiz</span><span class="text-emerald-700 font-extrabold text-[11px]">${score}/${activeQuizQuestions.length} (Just now)</span>`;
+      }
+    }
+
+    // ==========================================
+    // STUDY MATERIAL VIEWER MODAL
+    // ==========================================
+    const STUDY_GUIDES = {
+      'Data Structures': {
+        title: 'Data Structures & Algorithms Study Guide',
+        topics: 'Trees, Graphs, Sorting & Complexity Analysis',
+        summary: `
+          <div class="space-y-3">
+            <div class="p-3 bg-brand-50 rounded-xl border border-brand-200">
+              <strong class="text-brand-800 block mb-1">📌 Binary Search Trees (BST):</strong>
+              <p class="text-slate-600">Left subtree holds values < root; right subtree holds values > root. Average search/insert time: O(log n). Worst case (skewed): O(n). Self-balancing BSTs like AVL and Red-Black trees guarantee O(log n).</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-bordercol">
+              <strong class="text-darktext block mb-1">⚡ Graph Traversals (BFS vs DFS):</strong>
+              <p class="text-slate-600">&bull; <strong>BFS:</strong> Uses a Queue. Explores level by level. Optimal for finding the shortest path in unweighted graphs.<br>&bull; <strong>DFS:</strong> Uses a Stack (or recursion). Explores deep down a branch before backtracking. Useful for cycle detection and topological sorting.</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-bordercol">
+              <strong class="text-darktext block mb-1">📊 Time Complexity Cheat Sheet:</strong>
+              <p class="text-slate-600">MergeSort: O(n log n) stable &bull; HeapSort: O(n log n) in-place &bull; QuickSort: O(n log n) average, O(n^2) worst case.</p>
+            </div>
+          </div>
+        `
+      },
+      'Database Management Systems': {
+        title: 'Database Management Systems Study Guide',
+        topics: 'Normalization, SQL & Transactions',
+        summary: `
+          <div class="space-y-3">
+            <div class="p-3 bg-brand-50 rounded-xl border border-brand-200">
+              <strong class="text-brand-800 block mb-1">📌 Normalization Rules:</strong>
+              <p class="text-slate-600">&bull; <strong>1NF:</strong> Atomic values, no repeating groups.<br>&bull; <strong>2NF:</strong> 1NF + no partial dependency on composite key.<br>&bull; <strong>3NF:</strong> 2NF + no transitive dependency (non-prime determining non-prime).<br>&bull; <strong>BCNF:</strong> For every functional dependency X &rarr; Y, X must be a super key.</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-bordercol">
+              <strong class="text-darktext block mb-1">🔒 ACID Properties:</strong>
+              <p class="text-slate-600">Atomicity (all or nothing), Consistency (preserves database invariants), Isolation (concurrent execution equivalent to serial), Durability (committed data survives crashes).</p>
+            </div>
+          </div>
+        `
+      },
+      'Operating Systems': {
+        title: 'Operating Systems Study Guide',
+        topics: 'Processes, Threads, Concurrency & Deadlocks',
+        summary: `
+          <div class="space-y-3">
+            <div class="p-3 bg-brand-50 rounded-xl border border-brand-200">
+              <strong class="text-brand-800 block mb-1">📌 Process vs Thread:</strong>
+              <p class="text-slate-600">A process is an executing instance of a program with its own memory space (code, data, heap, stack). A thread is a lightweight dispatchable unit of execution sharing the parent process memory space.</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-bordercol">
+              <strong class="text-darktext block mb-1">⚠️ 4 Coffman Deadlock Conditions:</strong>
+              <p class="text-slate-600">1. Mutual Exclusion &bull; 2. Hold and Wait &bull; 3. No Preemption &bull; 4. Circular Wait. Breaking any one condition prevents deadlocks.</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openMaterialModal(subject, topic) {
+      const guide = STUDY_GUIDES[subject] || STUDY_GUIDES['Data Structures'];
+      document.getElementById('mat-viewer-title').textContent = guide.title;
+      document.getElementById('mat-viewer-subtitle').textContent = topic || guide.topics;
+      document.getElementById('mat-viewer-body').innerHTML = guide.summary;
+      openModal('modal-material-viewer');
+    }
+
+    // ==========================================
+    // AI CHAT HANDLERS (Drawer & Dark Mode)
+    // ==========================================
+    let phoneChatHistory = [];
+    let drawerChatHistory = [];
+
+    function formatMarkdown(text) {
+      if (!text) return '';
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-emerald-200">$1</strong>');
+      safe = safe.replace(/\*([^\*]+)\*/g, '<em class="text-slate-300">$1</em>');
+      safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/40 text-emerald-300 font-mono text-[11px]">$1</code>');
+      safe = safe.replace(/^### (.*$)/gim, '<h4 class="font-extrabold text-xs text-emerald-300 mt-2 mb-1">$1</h4>');
+      safe = safe.replace(/^## (.*$)/gim, '<h3 class="font-black text-sm text-white mt-2 mb-1.5">$1</h3>');
+      safe = safe.replace(/^\s*[-•]\s+(.*$)/gim, '<div class="flex items-start gap-2 ml-1 my-0.5"><span class="text-emerald-400 text-[10px] mt-0.5">&bull;</span><span>$1</span></div>');
+      safe = safe.split('\n\n').join('<div class="h-2"></div>');
+      safe = safe.split('\n').join('<br>');
+      return safe;
+    }
+
+    function sendPhoneQuickPrompt(promptText) {
+      navigatePhoneScreen('chat-dark');
+      const input = document.getElementById('phone-chat-input');
+      if (input) {
+        input.value = promptText;
+        handlePhoneChatSubmit(new Event('submit'));
+      }
+    }
+
+    function handleScreen5Submit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const input = document.getElementById('phone-assistant-input');
+      const msg = (input ? input.value : '').trim();
+      if (!msg) return;
+      if (input) input.value = '';
+      sendPhoneQuickPrompt(msg);
+    }
+
+    async function handleDrawerChatSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const input = document.getElementById('drawer-chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      input.value = '';
+      const c = document.getElementById('drawer-chat-messages');
+
+      const u = document.createElement('div');
+      u.className = 'flex justify-end';
+      u.innerHTML = `<div class="bg-[#1E4D36] text-white rounded-2xl rounded-tr-xs p-3 leading-relaxed max-w-[85%]">${escapeHtml(msg)}</div>`;
+      c.appendChild(u);
+      c.scrollTop = c.scrollHeight;
+
+      const t = document.createElement('div');
+      t.className = 'flex items-start gap-2.5';
+      t.id = 'drawer-typing-bubble';
+      t.innerHTML = `<div class="w-7 h-7 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0">🤖</div><div class="ai-msg-bubble bg-[#132B1E] text-slate-300 rounded-2xl rounded-tl-xs p-3 border border-[#1E4D36] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 0.2s"></span><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 0.4s"></span><span class="text-[11px] text-emerald-200">AI is thinking...</span></div>`;
+      c.appendChild(t);
+      c.scrollTop = c.scrollHeight;
+
+      try {
+        const res = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg, chat_history: drawerChatHistory })
+        });
+        const d = await res.json();
+        t.remove();
+
+        const reply = d.response || 'I am ready to help you optimize your studies!';
+        drawerChatHistory.push({ role: 'user', content: msg });
+        drawerChatHistory.push({ role: 'assistant', content: reply });
+
+        const b = document.createElement('div');
+        b.className = 'flex items-start gap-2.5';
+        b.innerHTML = `<div class="w-7 h-7 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0">🤖</div><div class="ai-msg-bubble bg-[#132B1E] text-slate-100 rounded-2xl rounded-tl-xs p-3 leading-relaxed max-w-[85%] border border-[#1E4D36]">${formatMarkdown(reply)}</div>`;
+        c.appendChild(b);
+        c.scrollTop = c.scrollHeight;
+      } catch (err) {
+        t.remove();
+        showToast('Error connecting to AI Advisor', 'error');
+      }
+    }
+
+    async function handlePhoneChatSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const input = document.getElementById('phone-chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      input.value = '';
+      const c = document.getElementById('phone-chat-messages');
+
+      const u = document.createElement('div');
+      u.className = 'flex justify-end';
+      u.innerHTML = `<div class="bg-[#1E4D36] text-white rounded-3xl rounded-tr-xs p-4 leading-relaxed max-w-[85%]">${escapeHtml(msg)}</div>`;
+      c.appendChild(u);
+      c.scrollTop = c.scrollHeight;
+
+      const t = document.createElement('div');
+      t.className = 'flex items-start gap-2.5';
+      t.id = 'phone-typing-bubble';
+      t.innerHTML = `<div class="w-8 h-8 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0 border border-emerald-600/50">🤖</div><div class="ai-msg-bubble bg-[#132B1E] text-slate-300 rounded-3xl rounded-tl-xs p-3.5 border border-[#1E4D36] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 0.2s"></span><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 0.4s"></span><span class="text-xs text-emerald-200">AI is thinking...</span></div>`;
+      c.appendChild(t);
+      c.scrollTop = c.scrollHeight;
+
+      try {
+        const res = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg, chat_history: phoneChatHistory })
+        });
+        const d = await res.json();
+        t.remove();
+
+        const reply = d.response || 'I am here to help you learn better!';
+        phoneChatHistory.push({ role: 'user', content: msg });
+        phoneChatHistory.push({ role: 'assistant', content: reply });
+
+        const b = document.createElement('div');
+        b.className = 'flex items-start gap-2.5';
+        b.innerHTML = `<div class="w-8 h-8 rounded-full bg-[#16422D] text-emerald-400 flex items-center justify-center text-xs shrink-0 border border-emerald-600/50">🤖</div><div class="ai-msg-bubble bg-[#132B1E] text-slate-100 rounded-3xl rounded-tl-xs p-4 leading-relaxed max-w-[85%] border border-[#1E4D36]">${formatMarkdown(reply)}</div>`;
+        c.appendChild(b);
+        c.scrollTop = c.scrollHeight;
+      } catch (err) {
+        t.remove();
+        showToast('Error connecting to AI Chat', 'error');
+      }
+    }
+
+    function toggleVoiceChat() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        try {
+          const recognition = new SpeechRecognition();
+          recognition.lang = 'en-US';
+          recognition.start();
+          showToast('🎙️ Listening... Ask your academic question!');
+          recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            const input = document.getElementById('phone-chat-input');
+            if (input) {
+              input.value = transcript;
+              handlePhoneChatSubmit(new Event('submit'));
+            }
+          };
+          recognition.onerror = () => {
+            speakLastAiResponse();
+          };
+        } catch (err) {
+          speakLastAiResponse();
+        }
+      } else {
+        speakLastAiResponse();
+      }
+    }
+
+    function speakLastAiResponse() {
+      if ('speechSynthesis' in window) {
+        const bubbles = document.querySelectorAll('#phone-chat-messages .ai-msg-bubble');
+        if (bubbles.length > 0) {
+          const text = bubbles[bubbles.length - 1].innerText;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          window.speechSynthesis.speak(u);
+          showToast('🔊 Speaking response...');
+        } else {
+          showToast('No AI messages yet to read aloud');
+        }
+      } else {
+        showToast('Speech not supported in this browser', 'warning');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const path = window.location.pathname.replace(/^\//, '').toLowerCase();
+      if (path === 'dashboard') {
+        scrollToSection('dashboard-section');
+        navigatePhoneScreen('dashboard');
+      } else if (path === 'profile') {
+        scrollToSection('profile-section');
+      } else if (path === 'subjects') {
+        scrollToSection('subjects-section');
+      } else if (path === 'planner' || path === 'tasks') {
+        scrollToSection('planner-section');
+      } else if (path === 'performance' || path === 'weak-subjects') {
+        scrollToSection('perf-section');
+      } else if (path === 'career') {
+        scrollToSection('career-section');
+      } else if (path === 'advisor') {
+        openChatDrawer();
+      }
+
+      loadProfileData();
+      loadPerformanceData();
+      loadSubjectsData();
+      loadTasksData();
+    });
+  </script>
+
+</body>
+</html>

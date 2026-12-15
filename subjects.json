@@ -1,0 +1,1007 @@
+[
+  {
+    "semester": 1,
+    "name": "English for Technical Communication",
+    "aliases": ["Technical English", "English", "ETC"],
+    "credits": 2,
+    "category": "Humanities & Communication",
+    "topics": [
+      "Technical Writing & Report Drafting",
+      "Grammar, Vocabulary & Sentence Structures",
+      "Oral Presentations & Group Discussions",
+      "Reading Comprehension & Technical Summarization"
+    ],
+    "resources": [
+      {"name": "Purdue Online Writing Lab (OWL)", "type": "Documentation", "url": "https://owl.purdue.edu"},
+      {"name": "NPTEL English Language for Technical Communication", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Understanding Harmony and Ethical Human Conduct",
+    "aliases": ["Human Values", "Universal Human Values", "UHV", "Harmony"],
+    "credits": 2,
+    "category": "Value Education",
+    "topics": [
+      "Harmony in the Human Being & Self-Exploration",
+      "Harmony in the Family and Society",
+      "Harmony in Nature and Existence",
+      "Professional Ethics and Trust"
+    ],
+    "resources": [
+      {"name": "AICTE Universal Human Values Guidelines", "type": "Documentation", "url": "https://fdp-si.aicte-india.org"},
+      {"name": "NPTEL Human Values Course", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Engineering Chemistry",
+    "aliases": ["Chemistry", "Applied Chemistry"],
+    "credits": 4,
+    "category": "Basic Sciences",
+    "topics": [
+      "Water Technology & Hardness Treatment",
+      "Polymers, Plastics & Composites",
+      "Electrochemistry, Batteries & Fuel Cells",
+      "Corrosion Control & Nanomaterials",
+      "Spectroscopic Techniques (UV-Vis, IR)"
+    ],
+    "resources": [
+      {"name": "NPTEL Engineering Chemistry", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "Engineering Chemistry by Jain & Jain", "type": "Book", "url": "https://dhanpatrai.com"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Calculus",
+    "aliases": ["Differential Calculus", "Integral Calculus", "Mathematics 1", "M1"],
+    "credits": 4,
+    "category": "Mathematics & Foundations",
+    "topics": [
+      "Rolle's & Mean Value Theorems",
+      "Taylor's and Maclaurin's Series",
+      "Partial Differentiation & Euler's Theorem",
+      "Maxima and Minima of Several Variables",
+      "Multiple Integrals (Double & Triple Integrals)",
+      "Beta and Gamma Functions"
+    ],
+    "resources": [
+      {"name": "MIT 18.01 Single Variable Calculus", "type": "Lectures", "url": "https://ocw.mit.edu"},
+      {"name": "3Blue1Brown - Essence of Calculus", "type": "Visual Guide", "url": "https://3blue1brown.com"},
+      {"name": "Thomas' Calculus (Weir & Hass)", "type": "Book", "url": "https://pearson.com"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Programming for Problem Solving",
+    "aliases": ["C Programming", "PPS", "Problem Solving with C"],
+    "credits": 4,
+    "category": "Core Computing",
+    "topics": [
+      "Algorithms, Flowcharts & Pseudo-code",
+      "Variables, Data Types, Operators & Expressions",
+      "Control Flow (Conditionals & Loops)",
+      "Arrays, Strings & 2D Matrices",
+      "Functions, Recursion & Scope",
+      "Pointers, Dynamic Memory Allocation (DMA)",
+      "Structures, Unions & File I/O"
+    ],
+    "resources": [
+      {"name": "CS50 Introduction to Computer Science (Harvard)", "type": "Course", "url": "https://cs50.harvard.edu"},
+      {"name": "The C Programming Language (K&R)", "type": "Book", "url": "https://pearson.com"},
+      {"name": "GeeksforGeeks C Programming Track", "type": "Documentation", "url": "https://geeksforgeeks.org"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Workshop and Manufacturing Practices",
+    "aliases": ["Workshop", "Manufacturing Practices", "Mechanical Workshop"],
+    "credits": 2,
+    "category": "Engineering Sciences",
+    "topics": [
+      "Fitting & Assembly Operations",
+      "Carpentry & Wood Working",
+      "Welding, Soldering & Brazing",
+      "Sheet Metal Work & Smithy",
+      "CNC Machining & 3D Printing Fundamentals"
+    ],
+    "resources": [
+      {"name": "Manufacturing Processes & Workshop Practice (NPTEL)", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "Hajra Choudhury Workshop Technology", "type": "Book", "url": "https://mediapromoters.com"}
+    ]
+  },
+  {
+    "semester": 1,
+    "name": "Environmental Science",
+    "aliases": ["EVS", "Environmental Studies"],
+    "credits": 2,
+    "category": "Applied Sciences",
+    "topics": [
+      "Ecosystems, Biodiversity & Conservation",
+      "Natural Resources Management & Renewable Energy",
+      "Air, Water, Soil & Noise Pollution Control",
+      "Solid Waste Management & Circular Economy",
+      "Climate Change, Global Warming & Environmental Policies"
+    ],
+    "resources": [
+      {"name": "Environmental Studies by Erach Bharucha (UGC)", "type": "Book", "url": "https://ugc.ac.in"},
+      {"name": "NPTEL Ecology and Environment", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+
+  {
+    "semester": 2,
+    "name": "Effective Communication and Soft Skills",
+    "aliases": ["Soft Skills", "Professional Communication", "Business Communication"],
+    "credits": 2,
+    "category": "Humanities & Communication",
+    "topics": [
+      "Public Speaking, Body Language & Active Listening",
+      "Resume Crafting & Cover Letter Writing",
+      "Mock Interviews & Group Discussions (GD)",
+      "Email Etiquette, Business Proposals & Negotiation Skills"
+    ],
+    "resources": [
+      {"name": "Harvard Business Review Communication Guides", "type": "Articles", "url": "https://hbr.org"},
+      {"name": "NPTEL Developing Soft Skills and Personality", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Semiconductor Physics",
+    "aliases": ["Engineering Physics", "Physics", "Applied Physics"],
+    "credits": 4,
+    "category": "Basic Sciences",
+    "topics": [
+      "Band Theory of Solids & Energy Gap",
+      "Intrinsic & Extrinsic Semiconductors",
+      "Carrier Transport: Drift, Diffusion & Hall Effect",
+      "P-N Junction Diode & Zener Characteristics",
+      "Optoelectronic Devices (LEDs, Solar Cells, Photodiodes)",
+      "Lasers, Quantum Mechanics & Fiber Optics"
+    ],
+    "resources": [
+      {"name": "MIT Solid State Physics", "type": "Lectures", "url": "https://ocw.mit.edu"},
+      {"name": "Semiconductor Physics and Devices by Donald Neamen", "type": "Book", "url": "https://mheducation.com"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Algebra and Vector Calculus",
+    "aliases": ["Linear Algebra", "Mathematics 2", "M2", "Vector Calculus"],
+    "credits": 4,
+    "category": "Mathematics & Foundations",
+    "topics": [
+      "Matrices, Rank & System of Linear Equations",
+      "Eigenvalues, Eigenvectors & Cayley-Hamilton Theorem",
+      "Orthogonal Matrices & Diagonalization",
+      "Vector Differential Calculus (Gradient, Divergence, Curl)",
+      "Vector Integral Theorems (Green's, Stokes', Gauss Divergence)"
+    ],
+    "resources": [
+      {"name": "MIT 18.06 Linear Algebra (Gilbert Strang)", "type": "Lectures", "url": "https://ocw.mit.edu"},
+      {"name": "3Blue1Brown - Essence of Linear Algebra", "type": "Visual Guide", "url": "https://3blue1brown.com"},
+      {"name": "Higher Engineering Mathematics by B.S. Grewal", "type": "Book", "url": "https://khannapublishers.in"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Basic Electrical and Electronics Engineering",
+    "aliases": ["BEEE", "Electrical Engineering", "Basic Electronics"],
+    "credits": 4,
+    "category": "Engineering Sciences",
+    "topics": [
+      "DC Circuit Analysis (KCL, KVL, Thevenin, Norton Theorems)",
+      "AC Circuit Analysis, Phasors & Power Factor",
+      "Transformers & Single-Phase Induction Motors",
+      "BJT, MOSFET Transistors & Working Modes",
+      "Operational Amplifiers (Op-Amps) as Inverter/Summing",
+      "Logic Gates & Digital Combinational Circuits"
+    ],
+    "resources": [
+      {"name": "NPTEL Basic Electrical Technology", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "All About Circuits Reference", "type": "Documentation", "url": "https://allaboutcircuits.com"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Data Structure and Algorithms",
+    "aliases": ["DSA", "Data Structures", "Algorithms", "Data Structures and Algorithms"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "Arrays, Dynamic Arrays & String Manipulation",
+      "Singly, Doubly & Circular Linked Lists",
+      "Stacks, Queues, Deques & Monotonic Stacks",
+      "Binary Trees, Binary Search Trees (BST), AVL & Heaps",
+      "Graph Representations, BFS, DFS, Dijkstra, Prim & Kruskal",
+      "Hashing, Collision Resolution & Hash Maps",
+      "Sorting (Merge, Quick, Heap) & Binary Search"
+    ],
+    "resources": [
+      {"name": "NeetCode DSA Roadmap", "type": "Practice", "url": "https://neetcode.io/roadmap"},
+      {"name": "MIT 6.006 Introduction to Algorithms", "type": "Lectures", "url": "https://ocw.mit.edu"},
+      {"name": "Introduction to Algorithms (CLRS)", "type": "Book", "url": "https://mitpress.mit.edu"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Engineering Graphics and Design Lab",
+    "aliases": ["Engineering Graphics", "CAD Lab", "EDG", "AutoCAD"],
+    "credits": 2,
+    "category": "Engineering Sciences",
+    "topics": [
+      "Conic Sections, Scales & Engineering Curves",
+      "Orthographic Projections of Points, Lines & Planes",
+      "Projection of Solids (Prisms, Pyramids, Cylinders)",
+      "Section of Solids & Development of Surfaces",
+      "Isometric Projections & 2D/3D CAD Modeling (AutoCAD/SolidWorks)"
+    ],
+    "resources": [
+      {"name": "NPTEL Engineering Drawing and Graphics", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "Engineering Drawing by N.D. Bhatt", "type": "Book", "url": "https://charotarbooks.com"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Yoga and Sports",
+    "aliases": ["Yoga", "Physical Education", "Sports & Wellness"],
+    "credits": 1,
+    "category": "Life Skills & Wellness",
+    "topics": [
+      "Asanas, Pranayama & Meditation Techniques",
+      "Physical Fitness, Cardiovascular Health & Ergonomics",
+      "Stress Management & Mental Health Practices",
+      "Team Sports, Fair Play & Leadership"
+    ],
+    "resources": [
+      {"name": "Ministry of AYUSH Yoga Protocols", "type": "Documentation", "url": "https://ayush.gov.in"}
+    ]
+  },
+  {
+    "semester": 2,
+    "name": "Probability and Statistics",
+    "aliases": ["Probability", "Statistics", "P&S", "Applied Statistics"],
+    "credits": 4,
+    "category": "Mathematics & Foundations",
+    "topics": [
+      "Probability Axioms, Conditional Probability & Bayes' Theorem",
+      "Discrete Distributions (Binomial, Poisson, Geometric)",
+      "Continuous Distributions (Uniform, Normal, Exponential)",
+      "Joint Probability Distributions & Covariance",
+      "Sampling Theory, Central Limit Theorem (CLT)",
+      "Hypothesis Testing (t-test, z-test, Chi-square, ANOVA)",
+      "Linear Regression & Correlation Analysis"
+    ],
+    "resources": [
+      {"name": "Khan Academy Statistics and Probability", "type": "Interactive", "url": "https://khanacademy.org"},
+      {"name": "StatQuest with Josh Starmer", "type": "Visual Guide", "url": "https://statquest.org"},
+      {"name": "Probability & Statistics for Engineers (Walpole)", "type": "Book", "url": "https://pearson.com"}
+    ]
+  },
+
+  {
+    "semester": 3,
+    "name": "Python Programming",
+    "aliases": ["Python", "Advanced Python", "Python Lab"],
+    "credits": 3,
+    "category": "Core Computing",
+    "topics": [
+      "Python Data Structures (Lists, Tuples, Sets, Dicts)",
+      "List Comprehensions, Lambda Functions & Generators",
+      "Object-Oriented Programming (Classes, Inheritance, Dunder Methods)",
+      "File Handling, JSON Parsing & Regular Expressions",
+      "Exception Handling & Unit Testing (pytest)",
+      "Scientific Packages: NumPy, Pandas & Matplotlib Basics"
+    ],
+    "resources": [
+      {"name": "Python Official Documentation", "type": "Documentation", "url": "https://docs.python.org/3/"},
+      {"name": "Automate the Boring Stuff with Python", "type": "Book", "url": "https://automatetheboringstuff.com"},
+      {"name": "Corey Schafer Python Tutorials", "type": "Lectures", "url": "https://youtube.com"}
+    ]
+  },
+  {
+    "semester": 3,
+    "name": "Computer Organization and Architecture",
+    "aliases": ["COA", "Computer Architecture", "Computer Organization"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "Functional Units & Von Neumann Architecture",
+      "Instruction Set Architecture (ISA) & Addressing Modes",
+      "ALU Design & Computer Arithmetic (Booth's Algorithm, Floating Point IEEE 754)",
+      "Pipelining, Pipeline Hazards (Structural, Data, Control)",
+      "Memory Hierarchy: Cache Mapping (Direct, Set-Associative) & Virtual Memory",
+      "I/O Organization (Interrupts, DMA, Bus Arbitration)"
+    ],
+    "resources": [
+      {"name": "Computer Organization and Design (Patterson & Hennessy)", "type": "Book", "url": "https://elsevier.com"},
+      {"name": "NPTEL Computer Architecture", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 3,
+    "name": "Database Management Systems",
+    "aliases": ["DBMS", "Database Systems", "SQL", "Databases"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "Database System Concepts, Architecture & ER Modeling",
+      "Relational Algebra & Tuple Relational Calculus",
+      "SQL: DDL, DML, Joins, Aggregates, Nested Queries & Views",
+      "Database Normalization (1NF, 2NF, 3NF, BCNF, 4NF)",
+      "Transaction Management & ACID Properties",
+      "Concurrency Control (2PL, Timestamp, Deadlocks)",
+      "Indexing & Hashing (B-Trees, B+ Trees)"
+    ],
+    "resources": [
+      {"name": "CMU 15-445 Database Systems (Andy Pavlo)", "type": "Lectures", "url": "https://15445.courses.cs.cmu.edu"},
+      {"name": "SQLZoo Interactive Exercises", "type": "Practice", "url": "https://sqlzoo.net"},
+      {"name": "Database System Concepts (Silberschatz, Korth, Sudarshan)", "type": "Book", "url": "https://db-book.com"}
+    ]
+  },
+  {
+    "semester": 3,
+    "name": "Constitution of India",
+    "aliases": ["Indian Constitution", "Constitution", "COI"],
+    "credits": 1,
+    "category": "Mandatory / Humanities",
+    "topics": [
+      "Historical Background & Preamble of the Constitution",
+      "Fundamental Rights, Directive Principles & Fundamental Duties",
+      "Structure of Union Government (President, Prime Minister, Parliament, Supreme Court)",
+      "State Governments & Panchayati Raj System",
+      "Emergency Provisions & Constitutional Amendments"
+    ],
+    "resources": [
+      {"name": "Constitution of India Official Portal", "type": "Documentation", "url": "https://legislative.gov.in"},
+      {"name": "Indian Polity by M. Laxmikanth", "type": "Book", "url": "https://mheducation.com"}
+    ]
+  },
+
+  {
+    "semester": 4,
+    "name": "Design Thinking for Entrepreneurship and Startups",
+    "aliases": ["Design Thinking", "Entrepreneurship", "DT"],
+    "credits": 2,
+    "category": "Innovation & Entrepreneurship",
+    "topics": [
+      "Design Thinking 5-Stage Process (Empathize, Define, Ideate, Prototype, Test)",
+      "Customer Persona Creation & Value Proposition Canvas",
+      "Lean Startup Methodology & Minimum Viable Product (MVP)",
+      "Business Model Canvas (BMC) & Pitch Deck Creation"
+    ],
+    "resources": [
+      {"name": "Stanford d.school Design Thinking Bootleg", "type": "Guide", "url": "https://dschool.stanford.edu"},
+      {"name": "The Lean Startup by Eric Ries", "type": "Book", "url": "https://theleanstartup.com"}
+    ]
+  },
+  {
+    "semester": 4,
+    "name": "Discrete Mathematics",
+    "aliases": ["Discrete Math", "Discrete Mathematical Structures", "DMS"],
+    "credits": 4,
+    "category": "Mathematics & Foundations",
+    "topics": [
+      "Propositional Logic, Predicates & Quantifiers",
+      "Set Theory, Relations, Equivalence Relations & Partial Orders (Posets)",
+      "Combinatorics, Pigeonhole Principle & Inclusion-Exclusion",
+      "Recurrence Relations & Generating Functions",
+      "Graph Theory (Paths, Cycles, Eulerian, Hamiltonian, Graph Coloring, Trees)",
+      "Algebraic Structures (Semigroups, Monoids, Groups, Rings, Fields)"
+    ],
+    "resources": [
+      {"name": "MIT Mathematics for Computer Science", "type": "Course", "url": "https://ocw.mit.edu"},
+      {"name": "Discrete Mathematics and Its Applications (Kenneth Rosen)", "type": "Book", "url": "https://mheducation.com"}
+    ]
+  },
+  {
+    "semester": 4,
+    "name": "Operating Systems",
+    "aliases": ["OS", "Operating System"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "OS Architecture, System Calls, Dual Mode & Kernel",
+      "Process Management, Threads, Context Switching & IPC",
+      "CPU Scheduling Algorithms (FCFS, SJF, Round Robin, Multi-level Queue)",
+      "Process Synchronization, Mutex, Semaphores & Classical Problems",
+      "Deadlock Characterization, Prevention, Avoidance (Banker's) & Detection",
+      "Memory Management, Paging, Segmentation & Virtual Memory (Page Replacement)",
+      "File Systems, Directory Structures & Disk Scheduling"
+    ],
+    "resources": [
+      {"name": "Operating Systems: Three Easy Pieces (OSTEP)", "type": "Book", "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"},
+      {"name": "NPTEL Operating Systems", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "Operating System Concepts (Galvin, Silberschatz)", "type": "Book", "url": "https://os-book.com"}
+    ]
+  },
+  {
+    "semester": 4,
+    "name": "Design and Analysis of Algorithms",
+    "aliases": ["DAA", "Algorithms Design", "Algorithm Analysis"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "Asymptotic Analysis & Recurrences (Master Theorem)",
+      "Divide and Conquer (Merge Sort, Quick Sort, Strassen Matrix)",
+      "Greedy Algorithms (Fractional Knapsack, Huffman Coding, Activity Selection)",
+      "Dynamic Programming (0/1 Knapsack, LCS, Matrix Chain Multiplication)",
+      "Backtracking & Branch-and-Bound (N-Queens, Subset Sum, TSP)",
+      "Graph Algorithms (Shortest Paths, Max Flow Min Cut)",
+      "NP-Completeness (P, NP, NP-Hard, NP-Complete Reductions)"
+    ],
+    "resources": [
+      {"name": "MIT 6.046J Design and Analysis of Algorithms", "type": "Lectures", "url": "https://ocw.mit.edu"},
+      {"name": "Algorithm Design by Kleinberg & Tardos", "type": "Book", "url": "https://pearson.com"},
+      {"name": "Abdul Bari Algorithms Series", "type": "Visual Guide", "url": "https://youtube.com"}
+    ]
+  },
+  {
+    "semester": 4,
+    "name": "Object Oriented Programming",
+    "aliases": ["OOP", "OOPs", "Java Programming", "C++ OOP"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "OOP Principles (Encapsulation, Inheritance, Polymorphism, Abstraction)",
+      "Constructors, Destructors & Method Overloading/Overriding",
+      "Interfaces, Abstract Classes & Multiple Inheritance",
+      "Exception Handling, Generics & Collections Framework",
+      "Multithreading, Synchronization & Concurrency",
+      "I/O Streams, Serialization & GUI Programming"
+    ],
+    "resources": [
+      {"name": "Effective Java by Joshua Bloch", "type": "Book", "url": "https://oreilly.com"},
+      {"name": "Java Programming MOOC (University of Helsinki)", "type": "Course", "url": "https://java-programming.mooc.fi"}
+    ]
+  },
+  {
+    "semester": 4,
+    "name": "Formal Language and Automata Theory",
+    "aliases": ["FLAT", "Theory of Computation", "TOC", "Automata Theory"],
+    "credits": 4,
+    "category": "Theoretical CS",
+    "topics": [
+      "Finite Automata (DFA, NFA, epsilon-NFA, Minimization of DFA)",
+      "Regular Expressions & Pumping Lemma for Regular Languages",
+      "Context-Free Grammars (CFG), Derivation Trees & Normal Forms (CNF, GNF)",
+      "Pushdown Automata (PDA) & Context-Free Languages",
+      "Turing Machines (Standard, Multi-tape, Non-deterministic)",
+      "Undecidability & Halting Problem, Post Correspondence Problem (PCP)"
+    ],
+    "resources": [
+      {"name": "Introduction to Automata Theory, Languages, and Computation (Hopcroft & Ullman)", "type": "Book", "url": "https://pearson.com"},
+      {"name": "NPTEL Theory of Computation", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+
+  {
+    "semester": 5,
+    "name": "Computer Networks",
+    "aliases": ["CN", "Networking", "Computer Networking"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "OSI & TCP/IP Protocol Architectures",
+      "Physical & Data Link Layers (Framing, Error Detection CRC, CSMA/CD, Ethernet)",
+      "Network Layer: IPv4, IPv6, Subnetting, Routing Algorithms (OSPF, BGP, RIP)",
+      "Transport Layer: TCP, UDP, Flow Control (Sliding Window), Congestion Control",
+      "Application Layer: DNS, HTTP/HTTPS, FTP, SMTP, DHCP",
+      "Network Security: Firewalls, TLS/SSL, Public Key Cryptography"
+    ],
+    "resources": [
+      {"name": "Computer Networking: A Top-Down Approach (Kurose & Ross)", "type": "Book", "url": "http://gaia.cs.umass.edu/kurose_ross/"},
+      {"name": "Stanford CS144 Introduction to Computer Networking", "type": "Course", "url": "https://cs144.github.io"},
+      {"name": "Wireshark Network Analysis Labs", "type": "Hands-on", "url": "https://wireshark.org"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Distributed System",
+    "aliases": ["Distributed Systems", "DS", "Distributed Computing"],
+    "credits": 3,
+    "category": "Advanced CS",
+    "topics": [
+      "Distributed System Models, Architectures & IPC (RPC, RMI)",
+      "Clock Synchronization (Lamport Timestamps, Vector Clocks)",
+      "Distributed Mutual Exclusion & Leader Election Algorithms",
+      "Consensus Algorithms (Paxos, Raft)",
+      "Distributed Transactions, 2-Phase Commit & CAP Theorem",
+      "Distributed File Systems (NFS, HDFS) & Fault Tolerance"
+    ],
+    "resources": [
+      {"name": "Designing Data-Intensive Applications (Martin Kleppmann)", "type": "Book", "url": "https://dataintensive.net"},
+      {"name": "MIT 6.824 Distributed Systems (Robert Morris)", "type": "Lectures", "url": "https://pdos.csail.mit.edu/6.824/"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Compiler Design",
+    "aliases": ["CD", "Compilers", "Compiler Construction"],
+    "credits": 4,
+    "category": "Core CS",
+    "topics": [
+      "Phases of a Compiler & Lexical Analysis (LEX/Flex)",
+      "Syntax Analysis: Top-Down (LL(1)) & Bottom-Up Parsing (LR(0), SLR, LALR, CLR, YACC)",
+      "Syntax Directed Translation (SDT) & Intermediate Code Generation (Three-Address Code)",
+      "Type Checking & Symbol Table Management",
+      "Runtime Environments & Storage Allocation",
+      "Code Optimization (Basic Blocks, Data Flow Analysis) & Code Generation"
+    ],
+    "resources": [
+      {"name": "Compilers: Principles, Techniques, and Tools (Dragon Book by Aho, Lam, Sethi, Ullman)", "type": "Book", "url": "https://pearson.com"},
+      {"name": "Stanford CS143 Compilers Course", "type": "Lectures", "url": "https://web.stanford.edu/class/cs143/"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Professional Ethics",
+    "aliases": ["Ethics", "Engineering Ethics", "Ethics in IT"],
+    "credits": 2,
+    "category": "Humanities",
+    "topics": [
+      "Moral Issues & Ethical Theories (Utilitarianism, Deontology)",
+      "Engineering as Social Experimentation & Safety/Risk Management",
+      "Workplace Rights, Whistleblowing & Intellectual Property Rights (IPR)",
+      "Global Issues: Environmental Ethics, Computer Ethics & Weapons Development"
+    ],
+    "resources": [
+      {"name": "Ethics in Engineering by Mike W. Martin & Roland Schinzinger", "type": "Book", "url": "https://mheducation.com"},
+      {"name": "IEEE Code of Ethics", "type": "Documentation", "url": "https://ieee.org"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Artificial Intelligence",
+    "aliases": ["AI", "Introduction to AI", "Foundations of AI"],
+    "credits": 4,
+    "category": "Specialization / AI",
+    "topics": [
+      "Intelligent Agents, Environments & Problem Solving",
+      "Uninformed Search (BFS, DFS, Uniform Cost) & Informed Search (A*, Greedy Best-First)",
+      "Adversarial Search & Game Playing (Minimax, Alpha-Beta Pruning)",
+      "Constraint Satisfaction Problems (CSP)",
+      "Knowledge Representation, Propositional & First-Order Logic",
+      "Uncertainty & Bayesian Networks, Probabilistic Reasoning"
+    ],
+    "resources": [
+      {"name": "Artificial Intelligence: A Modern Approach (Russell & Norvig)", "type": "Book", "url": "https://aima.cs.berkeley.edu"},
+      {"name": "UC Berkeley CS188 Introduction to Artificial Intelligence", "type": "Lectures", "url": "https://inst.eecs.berkeley.edu/~cs188/"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Image Processing",
+    "aliases": ["Digital Image Processing", "DIP", "Computer Vision Basics"],
+    "credits": 3,
+    "category": "Elective",
+    "topics": [
+      "Digital Image Fundamentals, Sampling & Quantization",
+      "Spatial Domain Filtering: Intensity Transformations, Histogram Equalization & Smoothing",
+      "Frequency Domain Filtering: 2D Fourier Transform, High-pass & Low-pass Filters",
+      "Image Restoration, Noise Models & Morphological Operations (Dilation, Erosion)",
+      "Image Segmentation (Edge Detection, Thresholding, Region-Based)",
+      "Feature Extraction & OpenCV Applications"
+    ],
+    "resources": [
+      {"name": "Digital Image Processing (Gonzalez & Woods)", "type": "Book", "url": "https://imageprocessingplace.com"},
+      {"name": "OpenCV Python Official Tutorials", "type": "Documentation", "url": "https://docs.opencv.org"}
+    ]
+  },
+  {
+    "semester": 5,
+    "name": "Cloud Computing",
+    "aliases": ["Cloud", "Cloud Architecture", "AWS Cloud"],
+    "credits": 3,
+    "category": "Systems / Cloud",
+    "topics": [
+      "Cloud Service Models (IaaS, PaaS, SaaS) & Deployment Models (Public, Private, Hybrid)",
+      "Virtualization Technologies, Hypervisors & Containerization (Docker)",
+      "Cloud Storage & Databases (S3, DynamoDB, Cloud SQL)",
+      "Serverless Architecture (AWS Lambda, Azure Functions)",
+      "Cloud Security, IAM, Encryption & Compliance",
+      "DevOps Automation & Cloud Cost Optimization"
+    ],
+    "resources": [
+      {"name": "AWS Skill Builder & Cloud Practitioner Track", "type": "Interactive", "url": "https://aws.amazon.com/training/"},
+      {"name": "Google Cloud Training Portal", "type": "Course", "url": "https://cloud.google.com/learn"}
+    ]
+  },
+
+  {
+    "semester": 6,
+    "name": "Machine Learning",
+    "aliases": ["ML", "Applied Machine Learning"],
+    "credits": 4,
+    "category": "Specialization / AI",
+    "topics": [
+      "Supervised Learning: Linear & Logistic Regression, Decision Trees, SVM, KNN",
+      "Unsupervised Learning: K-Means, Hierarchical Clustering, PCA, t-SNE",
+      "Model Evaluation & Tuning: Cross-Validation, Bias-Variance Tradeoff, ROC-AUC, Hyperparameter Search",
+      "Ensemble Learning: Bagging, Random Forests, Boosting (AdaBoost, Gradient Boosting, XGBoost)",
+      "Feature Engineering, Normalization & Imputation",
+      "Introduction to Neural Networks & Gradient Descent Optimization"
+    ],
+    "resources": [
+      {"name": "Coursera Machine Learning Specialization (Andrew Ng)", "type": "Course", "url": "https://deeplearning.ai"},
+      {"name": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Aurélien Géron)", "type": "Book", "url": "https://oreilly.com"},
+      {"name": "Scikit-Learn Official User Guide", "type": "Documentation", "url": "https://scikit-learn.org"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Data Mining and Data Warehousing",
+    "aliases": ["DMDW", "Data Mining", "Data Warehousing"],
+    "credits": 3,
+    "category": "Data Engineering",
+    "topics": [
+      "Data Warehouse Architecture, Multidimensional Data Models (Star, Snowflake)",
+      "OLAP Operations (Roll-up, Drill-down, Slice, Dice, Pivot)",
+      "Data Preprocessing: Cleaning, Integration, Transformation & Reduction",
+      "Association Rule Mining: Apriori Algorithm, FP-Growth",
+      "Classification & Cluster Analysis on Big Datasets",
+      "Web Mining, Text Mining & Outlier Detection"
+    ],
+    "resources": [
+      {"name": "Data Mining: Concepts and Techniques (Jiawei Han, Micheline Kamber)", "type": "Book", "url": "https://elsevier.com"},
+      {"name": "NPTEL Data Mining", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Internet of Things",
+    "aliases": ["IoT", "Embedded Systems and IoT"],
+    "credits": 3,
+    "category": "Embedded / Systems",
+    "topics": [
+      "IoT Architecture, Sensing, Actuation & Microcontrollers (Arduino, ESP32, Raspberry Pi)",
+      "IoT Protocols: MQTT, CoAP, Zigbee, BLE, LoRaWAN, HTTP",
+      "Cloud IoT Platforms (AWS IoT Core, Azure IoT Hub)",
+      "Edge Computing, Sensor Interfacing & Signal Conditioning",
+      "IoT Security, Privacy & Smart City / Healthcare Case Studies"
+    ],
+    "resources": [
+      {"name": "NPTEL Introduction to Internet of Things", "type": "Lectures", "url": "https://nptel.ac.in"},
+      {"name": "Arduino & ESP32 Documentation", "type": "Documentation", "url": "https://arduino.cc"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Big Data and Analytics",
+    "aliases": ["Big Data", "BDA", "Big Data Analytics"],
+    "credits": 3,
+    "category": "Data Engineering",
+    "topics": [
+      "Big Data 5Vs Characteristics & Distributed Processing Paradigm",
+      "Hadoop Ecosystem: HDFS, MapReduce, YARN Architecture",
+      "Apache Spark: RDDs, DataFrames, Spark SQL & In-Memory Processing",
+      "NoSQL Databases: MongoDB, Cassandra, HBase",
+      "Real-time Stream Processing (Apache Kafka, Spark Streaming)",
+      "Big Data Visualization & Cloud Data Lakes (Snowflake, Databricks)"
+    ],
+    "resources": [
+      {"name": "Hadoop: The Definitive Guide (Tom White)", "type": "Book", "url": "https://oreilly.com"},
+      {"name": "Learning Spark (Damji, Wenig, Das, Lee)", "type": "Book", "url": "https://oreilly.com"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Soft Computing",
+    "aliases": ["Computational Intelligence", "SC"],
+    "credits": 3,
+    "category": "Specialization / AI",
+    "topics": [
+      "Fuzzy Logic: Fuzzy Sets, Membership Functions, Fuzzy Rules & Defuzzification",
+      "Artificial Neural Networks: Perceptrons, Multi-layer Perceptron, Backpropagation",
+      "Genetic Algorithms: Chromosomes, Crossover, Mutation & Selection Operators",
+      "Hybrid Intelligent Systems: Neuro-Fuzzy (ANFIS), Genetic-Neural Systems",
+      "Swarm Intelligence: Particle Swarm Optimization (PSO), Ant Colony Optimization"
+    ],
+    "resources": [
+      {"name": "Principles of Soft Computing (S.N. Sivanandam & S.N. Deepa)", "type": "Book", "url": "https://wiley.com"},
+      {"name": "NPTEL Soft Computing", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Deep Learning",
+    "aliases": ["DL", "Neural Networks and Deep Learning"],
+    "credits": 4,
+    "category": "Specialization / AI",
+    "topics": [
+      "Deep Feedforward Networks, Loss Functions, Regularization (Dropout, Batch Normalization)",
+      "Optimization Algorithms: SGD, Momentum, RMSprop, Adam",
+      "Convolutional Neural Networks (CNNs): ResNet, VGG, Object Detection (YOLO)",
+      "Recurrent Neural Networks (RNNs, LSTMs, GRUs) for Sequences",
+      "Transformers, Self-Attention Mechanism & BERT/GPT Architecture",
+      "Generative Models: Autoencoders, GANs, Diffusion Models",
+      "PyTorch Framework Implementation & GPU Acceleration"
+    ],
+    "resources": [
+      {"name": "Deep Learning by Ian Goodfellow, Yoshua Bengio, Aaron Courville", "type": "Book", "url": "https://deeplearningbook.org"},
+      {"name": "Fast.ai Practical Deep Learning for Coders", "type": "Course", "url": "https://course.fast.ai"},
+      {"name": "PyTorch Official Tutorials", "type": "Documentation", "url": "https://pytorch.org/tutorials"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Software Project Management",
+    "aliases": ["SPM", "Project Management", "Agile Management"],
+    "credits": 3,
+    "category": "Management",
+    "topics": [
+      "Software Project Planning, Scope Management & Work Breakdown Structure (WBS)",
+      "Effort Estimation Models: COCOMO II, Function Point Analysis (FPA)",
+      "Agile Methodologies: Scrum Framework, Sprint Planning, Kanban, Story Points",
+      "Risk Management, Monitoring & Earned Value Analysis (EVA)",
+      "Software Quality Assurance (SQA), Metrics & Team Leadership"
+    ],
+    "resources": [
+      {"name": "Software Project Management by Bob Hughes & Mike Cotterell", "type": "Book", "url": "https://mheducation.com"},
+      {"name": "Scrum Guide by Ken Schwaber & Jeff Sutherland", "type": "Documentation", "url": "https://scrumguides.org"}
+    ]
+  },
+  {
+    "semester": 6,
+    "name": "Organisational Behaviour",
+    "aliases": ["OB", "Organizational Behavior"],
+    "credits": 2,
+    "category": "Management & Humanities",
+    "topics": [
+      "Individual Behaviour, Personality, Perception & Attitudes",
+      "Motivation Theories (Maslow, Herzberg, Expectancy)",
+      "Group Dynamics, Team Building, Conflict Resolution & Negotiation",
+      "Leadership Styles, Power & Organizational Politics",
+      "Organizational Culture, Change Management & Workplace Wellness"
+    ],
+    "resources": [
+      {"name": "Organizational Behavior by Stephen P. Robbins", "type": "Book", "url": "https://pearson.com"},
+      {"name": "NPTEL Organizational Behaviour", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+
+  {
+    "semester": 7,
+    "name": "Software Engineering",
+    "aliases": ["SE", "Software Engineering & Architecture"],
+    "credits": 3,
+    "category": "Core CS",
+    "topics": [
+      "Software Development Life Cycle (SDLC): Waterfall, Spiral, Agile",
+      "Software Requirements Engineering (SRS Document & User Stories)",
+      "Software Architecture & Design Patterns (Singleton, Factory, Observer, MVC, Microservices)",
+      "Software Testing: Unit, Integration, System, Black-box, White-box, TDD",
+      "DevOps, Continuous Integration & Continuous Deployment (CI/CD)",
+      "Software Maintenance, Refactoring & Code Quality Metrics"
+    ],
+    "resources": [
+      {"name": "Software Engineering: A Practitioner's Approach (Roger S. Pressman)", "type": "Book", "url": "https://mheducation.com"},
+      {"name": "Refactoring.Guru Design Patterns Reference", "type": "Guide", "url": "https://refactoring.guru"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "System Software and Administration",
+    "aliases": ["System Administration", "SSA", "Linux SysAdmin"],
+    "credits": 3,
+    "category": "Systems",
+    "topics": [
+      "System Software: Assemblers, Linkers, Loaders & Macro Processors",
+      "Linux System Administration: User Management, Permissions, Shell Scripting",
+      "Process Management, Systemd Services, Cron Jobs & Log Analysis",
+      "Network Configuration, SSH, DNS Server, Apache/Nginx Web Server Setup",
+      "Backup Strategies, System Monitoring & Performance Tuning"
+    ],
+    "resources": [
+      {"name": "UNIX and Linux System Administration Handbook (Evi Nemeth)", "type": "Book", "url": "https://admin.com"},
+      {"name": "Linux Journey Tutorials", "type": "Interactive", "url": "https://linuxjourney.com"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Data and Internet Security",
+    "aliases": ["Cybersecurity", "Network Security", "Information Security", "DIS"],
+    "credits": 3,
+    "category": "Cybersecurity",
+    "topics": [
+      "Security Principles (Confidentiality, Integrity, Availability, Authentication)",
+      "Cryptography: Symmetric (AES, DES), Asymmetric (RSA, ECC), Hashing (SHA-256)",
+      "Network Attacks: MitM, DoS/DDoS, ARP Spoofing, DNS Poisoning",
+      "Web Security Vulnerabilities (OWASP Top 10: SQLi, XSS, CSRF, SSRF)",
+      "Firewalls, Intrusion Detection Systems (IDS/IPS), VPNs & Zero Trust",
+      "Security Auditing, Penetration Testing & Ethical Hacking Basics"
+    ],
+    "resources": [
+      {"name": "Cryptography and Network Security (William Stallings)", "type": "Book", "url": "https://pearson.com"},
+      {"name": "OWASP Official Security Guides", "type": "Documentation", "url": "https://owasp.org"},
+      {"name": "TryHackMe Interactive Cyber Security Training", "type": "Practice", "url": "https://tryhackme.com"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Quantum Computing",
+    "aliases": ["Quantum", "QC", "Quantum Information"],
+    "credits": 3,
+    "category": "Emerging Tech",
+    "topics": [
+      "Quantum Mechanics Foundations: Superposition, Entanglement, Qubits",
+      "Quantum Gates (Pauli X, Y, Z, Hadamard, CNOT, Phase Gates)",
+      "Quantum Circuits & Quantum Teleportation",
+      "Quantum Algorithms: Deutsch-Jozsa, Grover's Search, Shor's Factoring",
+      "Quantum Error Correction & Quantum Hardware (Superconducting, Trapped Ion)",
+      "Qiskit Framework Hands-on Implementation"
+    ],
+    "resources": [
+      {"name": "IBM Qiskit Textbook & Interactive Learning", "type": "Interactive", "url": "https://learn.qiskit.org"},
+      {"name": "Quantum Computation and Quantum Information (Nielsen & Chuang)", "type": "Book", "url": "https://cambridge.org"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Pattern Recognition",
+    "aliases": ["PR", "Pattern Classification"],
+    "credits": 3,
+    "category": "AI & Vision",
+    "topics": [
+      "Pattern Recognition Systems, Feature Extraction & Representation",
+      "Bayesian Decision Theory & Maximum Likelihood Estimation (MLE)",
+      "Non-parametric Techniques: Parzen Windows, K-Nearest Neighbors",
+      "Linear Discriminant Functions, Support Vector Machines & Kernel Tricks",
+      "Unsupervised Clustering & Dimensionality Reduction (PCA, LDA)",
+      "Syntactic & Structural Pattern Recognition"
+    ],
+    "resources": [
+      {"name": "Pattern Classification (Richard O. Duda, Peter E. Hart, David G. Stork)", "type": "Book", "url": "https://wiley.com"},
+      {"name": "NPTEL Pattern Recognition", "type": "Lectures", "url": "https://nptel.ac.in"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Entrepreneurship Basics",
+    "aliases": ["Entrepreneurship", "Startup Management", "Venture Creation"],
+    "credits": 2,
+    "category": "Entrepreneurship",
+    "topics": [
+      "Entrepreneurial Mindset, Opportunity Identification & Market Feasibility",
+      "Product-Market Fit & Go-to-Market (GTM) Strategies",
+      "Venture Financing: Bootstrapping, Angel Investors, Venture Capital (VC), Term Sheets",
+      "Legal Structures, IP Protection, Patent Filing & Company Incorporation",
+      "Scaling Startups, Team Building & Founder Operations"
+    ],
+    "resources": [
+      {"name": "Y Combinator Startup School", "type": "Course", "url": "https://startupschool.org"},
+      {"name": "Zero to One by Peter Thiel", "type": "Book", "url": "https://crownpublishing.com"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Cyber law and Ethics",
+    "aliases": ["Cyber Law", "IT Act", "Cyber Ethics"],
+    "credits": 2,
+    "category": "Law & Ethics",
+    "topics": [
+      "Information Technology Act 2000 & Amendments, Cyber Crimes & Penalties",
+      "Data Privacy Laws, GDPR, Digital Personal Data Protection (DPDP)",
+      "Electronic Signatures, Digital Contracts & E-Governance",
+      "Intellectual Property Rights in Cyberspace (Copyrights, Patents, Trademarks)",
+      "Ethical Dilemmas in AI, Surveillance & Algorithmic Bias"
+    ],
+    "resources": [
+      {"name": "Cyber Law in India by Pavan Duggal", "type": "Book", "url": "https://pavanduggal.com"},
+      {"name": "Ministry of Electronics and Information Technology (MeitY)", "type": "Documentation", "url": "https://meity.gov.in"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Financial Management",
+    "aliases": ["Finance", "Corporate Finance", "FM"],
+    "credits": 3,
+    "category": "Finance & Management",
+    "topics": [
+      "Time Value of Money (Compounding, Discounting, Present Value)",
+      "Financial Statements Analysis (Balance Sheet, P&L, Cash Flow)",
+      "Capital Budgeting Techniques (NPV, IRR, Payback Period)",
+      "Cost of Capital, Capital Structure & Leverage (Operating, Financial)",
+      "Working Capital Management, Dividend Policy & Stock Markets"
+    ],
+    "resources": [
+      {"name": "Financial Management by Prasanna Chandra", "type": "Book", "url": "https://mheducation.com"},
+      {"name": "Khan Academy Finance and Capital Markets", "type": "Interactive", "url": "https://khanacademy.org"}
+    ]
+  },
+  {
+    "semester": 7,
+    "name": "Engineering Economics",
+    "aliases": ["Economics", "Managerial Economics"],
+    "credits": 2,
+    "category": "Economics",
+    "topics": [
+      "Demand and Supply Analysis, Elasticity & Market Equilibrium",
+      "Cost Concepts, Break-Even Analysis & Economies of Scale",
+      "Depreciation Methods & Asset Replacement Analysis",
+      "Inflation, Deflation & National Income Accounting",
+      "Cost-Benefit Analysis for Engineering Projects"
+    ],
+    "resources": [
+      {"name": "Engineering Economics by R. Panneerselvam", "type": "Book", "url": "https://phindia.com"},
+      {"name": "MIT Principles of Microeconomics", "type": "Lectures", "url": "https://ocw.mit.edu"}
+    ]
+  },
+
+  {
+    "semester": 8,
+    "name": "Major Capstone Project / Industry Internship",
+    "aliases": ["Capstone Project", "Major Project", "Internship", "Final Year Project"],
+    "credits": 10,
+    "category": "Project & Industry",
+    "topics": [
+      "Problem Formulation, Literature Survey & Feasibility Study",
+      "System Architecture Design & Technology Selection",
+      "Agile Implementation, Code Testing & Documentation",
+      "Deployment, Performance Benchmarking & User Validation",
+      "Technical Report Writing, Research Paper & Final Defense"
+    ],
+    "resources": [
+      {"name": "GitHub Open Source Project Guide", "type": "Guide", "url": "https://opensource.guide"},
+      {"name": "IEEE Author Center for Research Writing", "type": "Documentation", "url": "https://ieeeauthorcenter.ieee.org"}
+    ]
+  },
+  {
+    "semester": 8,
+    "name": "High Performance Computing",
+    "aliases": ["HPC", "Parallel Computing", "Parallel and Distributed Computing"],
+    "credits": 3,
+    "category": "Advanced Systems",
+    "topics": [
+      "Parallel Computing Hardware Architectures (SMP, Clusters, GPUs)",
+      "Parallel Programming Paradigms: OpenMP (Shared Memory) & MPI (Message Passing)",
+      "GPU Programming with CUDA: Kernels, Threads, Blocks & Shared Memory",
+      "Performance Optimization, Profiling & Scalability Analysis (Amdahl's Law, Gustafson's Law)",
+      "High Performance Scientific Computing & Distributed Deep Learning"
+    ],
+    "resources": [
+      {"name": "NVIDIA CUDA C/C++ Programming Guide", "type": "Documentation", "url": "https://docs.nvidia.com/cuda/"},
+      {"name": "Introduction to Parallel Computing (Grama, Gupta, Karypis, Kumar)", "type": "Book", "url": "https://pearson.com"}
+    ]
+  },
+  {
+    "semester": 8,
+    "name": "Natural Language Processing",
+    "aliases": ["NLP", "Computational Linguistics", "Text Analytics"],
+    "credits": 3,
+    "category": "Specialization / AI",
+    "topics": [
+      "Text Preprocessing: Tokenization, Stemming, Lemmatization, POS Tagging, NER",
+      "Language Modeling: N-grams, Word2Vec, GloVe, FastText Embeddings",
+      "Sequence Models: Bidirectional LSTMs, Attention Mechanism",
+      "Transformer Architectures: BERT, T5, GPT & Fine-Tuning Strategies",
+      "Large Language Models (LLMs), Prompt Engineering, RAG & Vector Databases",
+      "NLP Applications: Machine Translation, Sentiment Analysis, Text Summarization"
+    ],
+    "resources": [
+      {"name": "Stanford CS224N Natural Language Processing with Deep Learning", "type": "Lectures", "url": "https://web.stanford.edu/class/cs224n/"},
+      {"name": "Hugging Face NLP Course", "type": "Interactive", "url": "https://huggingface.co/learn/nlp-course"},
+      {"name": "Speech and Language Processing (Jurafsky & Martin)", "type": "Book", "url": "https://web.stanford.edu/~jurafsky/slp3/"}
+    ]
+  },
+  {
+    "semester": 8,
+    "name": "Blockchain Technology",
+    "aliases": ["Blockchain", "Distributed Ledger", "Web3", "Cryptocurrency"],
+    "credits": 3,
+    "category": "Emerging Tech",
+    "topics": [
+      "Distributed Ledger Foundations, Cryptographic Hashes & Digital Signatures",
+      "Consensus Mechanisms: Proof of Work (PoW), Proof of Stake (PoS), PBFT",
+      "Bitcoin Blockchain Architecture & UTXO Model",
+      "Ethereum, Smart Contracts & Solidity Programming",
+      "Decentralized Applications (dApps), Web3.js / Ethers.js",
+      "Decentralized Finance (DeFi), Hyperledger Fabric for Enterprise & Security"
+    ],
+    "resources": [
+      {"name": "Mastering Bitcoin & Mastering Ethereum (Andreas M. Antonopoulos)", "type": "Book", "url": "https://oreilly.com"},
+      {"name": "Ethereum Official Developer Documentation", "type": "Documentation", "url": "https://ethereum.org/en/developers/"}
+    ]
+  }
+]
